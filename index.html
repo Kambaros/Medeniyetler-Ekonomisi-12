@@ -1,0 +1,2894 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medeniyetler Ekonomisi</title>
+  <style>
+    :root{
+      --bg:#2b1b11;
+      --panel:#3a2619ee;
+      --panel2:#5a3b26;
+      --line:#a17348;
+      --gold:#f3d090;
+      --sand:#e9cfa6;
+      --text:#fff6e9;
+      --muted:#dbc2a0;
+      --ocean:#644533;
+      --ocean2:#2f1f15;
+      --land:#8a6749;
+      --land-stroke:#d2a677;
+      --shadow:0 18px 38px rgba(0,0,0,.33);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(201,153,95,.16), transparent 30%),
+        radial-gradient(circle at 80% 0%, rgba(255,211,145,.08), transparent 22%),
+        linear-gradient(180deg, #2d1c12 0%, #23150e 55%, #18100b 100%);
+    }
+    .wrap{max-width:1660px;margin:0 auto;padding:14px}
+    .hero{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch;margin-bottom:16px}
+    .box{
+      background:linear-gradient(180deg, rgba(77,50,31,.95), rgba(50,31,20,.95));
+      border:1px solid rgba(231,196,145,.16);
+      border-radius:20px;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(8px);
+    }
+    .titleBox{flex:1 1 720px;padding:18px 22px}
+    .titleBox h1{margin:0 0 8px;font-size:clamp(30px,4vw,44px);color:var(--gold);letter-spacing:.8px}
+    .titleBox p{margin:8px 0;color:var(--muted);line-height:1.55}
+    .legendBox{width:min(350px,100%);padding:18px}
+    .legendBox h2,.infoBox h2{margin:0 0 12px;color:var(--gold);font-size:19px}
+    .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .pill{padding:7px 12px;border-radius:999px;border:1px solid rgba(235,205,162,.18);background:rgba(255,255,255,.04);font-size:14px;color:#f8ebd7}
+    .legend{display:grid;gap:10px;font-size:14px;color:var(--muted)}
+    .legendItem{display:flex;align-items:center;gap:10px}
+    .swatch{width:14px;height:14px;border-radius:4px;border:1px solid rgba(255,255,255,.3)}
+    .gameBox{flex:1 1 560px;padding:18px}
+    .gameBox h2{margin:0 0 10px;color:var(--gold);font-size:19px}
+    .gameBox p{margin:7px 0 12px;color:var(--muted);line-height:1.45;font-size:14px}
+    .playerGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+    .playerBlock{padding:11px;border-radius:15px;background:rgba(31,20,13,.52);border:1px solid rgba(232,200,154,.14)}
+    .playerTitle{display:flex;align-items:center;gap:8px;font-weight:900;color:#fff4df;margin-bottom:8px}
+    .ownerDot{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.55);box-shadow:0 0 9px rgba(255,255,255,.18)}
+    .ownerDot.p1{background:#75c1ff}.ownerDot.p2{background:#ff9877}
+    .giftList{display:grid;gap:6px}
+    .giftCiv{padding:6px 8px;border-radius:11px;background:rgba(255,255,255,.055);border:1px solid rgba(255,236,201,.1);color:#f9ead2;font-size:13px;font-weight:750}
+    .giftCivTop{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:3px}
+    .giftCivName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff4df}
+    .civUpgradeBadges{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+    .upgradeMini{display:inline-flex;align-items:center;gap:2px;padding:2px 5px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,236,201,.12);color:#d8bf98;font-size:10.5px;line-height:1;font-weight:950;min-width:28px;justify-content:center}
+    .upgradeMini.active{color:#fff3d9;box-shadow:0 0 10px rgba(243,208,144,.10)}
+    .upgradeMini.attack.active{background:rgba(255,123,90,.18);border-color:rgba(255,157,117,.35)}
+    .upgradeMini.civil.active{background:rgba(243,208,144,.18);border-color:rgba(243,208,144,.35)}
+    .upgradeMini.caravan.active{background:rgba(126,202,188,.18);border-color:rgba(126,229,209,.35)}
+    .giftCiv small{display:block;color:#ceb18c;font-weight:600;margin-top:2px}
+    .startBtn{width:100%;margin-top:8px;padding:10px 12px;border:none;border-radius:13px;cursor:pointer;background:linear-gradient(180deg,#f1c47d,#b77b3f);color:#25150c;font-weight:900;box-shadow:0 10px 20px rgba(0,0,0,.22)}
+    .startBtn:hover{filter:brightness(1.08)}
+    .startRule{font-size:12px;color:#d8bc92;line-height:1.35;margin-top:8px}
+    .ownerTag{border-color:rgba(255,255,255,.18)!important;font-weight:900}
+    .ownerTag.p1{background:rgba(117,193,255,.18)!important;color:#dff1ff!important}
+    .ownerTag.p2{background:rgba(255,152,119,.18)!important;color:#ffe4dc!important}
+
+    .turnBar{margin:12px 0;padding:10px 12px;border-radius:14px;background:rgba(255,246,230,.06);border:1px solid rgba(255,236,201,.12);display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+    .turnBar strong{color:#fff4df}
+    .turnBar span{color:var(--muted);font-size:13px}
+    .inventoryGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+    .inventoryCard{padding:11px;border-radius:15px;background:rgba(31,20,13,.45);border:1px solid rgba(232,200,154,.13)}
+    .inventoryCard.active{border-color:rgba(243,208,144,.55);box-shadow:0 0 0 1px rgba(243,208,144,.18), 0 0 20px rgba(243,208,144,.08)}
+    .inventoryTitle{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;color:#fff4df;font-weight:900}
+    .invRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    .invItem{padding:7px 8px;border-radius:11px;background:rgba(255,255,255,.055);border:1px solid rgba(255,236,201,.09);font-size:12px;color:#ead7bb}
+    .invItem strong{display:block;color:#ffe0a6;font-size:16px;line-height:1.1;margin-top:2px}
+    .incomePreview{margin-top:8px;color:#d7b88e;font-size:12px;line-height:1.35}
+    .turnIncomeMini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;flex:1 1 260px;min-width:240px}
+    .turnIncomeCard{padding:6px 8px;border-radius:12px;background:rgba(255,255,255,.055);border:1px solid rgba(255,236,201,.11);font-size:11px;color:#dbc2a0;line-height:1.25}
+    .turnIncomeCard.active{border-color:rgba(243,208,144,.46);background:rgba(243,208,144,.10);box-shadow:0 0 14px rgba(243,208,144,.08)}
+    .turnIncomeCard b{display:block;color:#fff4df;font-size:11px;margin-bottom:2px}
+    .turnIncomeCard span{display:block;color:#ffe0a6!important;font-size:11px!important}
+    .turnIncomeCard em{display:block;margin-top:3px;color:#dff3bd;font-size:10.5px;font-style:normal;font-weight:850}
+    .civPointLine{margin-top:5px;color:#dff3bd!important;font-size:11px!important;font-weight:850}
+    .turnControls{display:grid;gap:8px;margin-top:10px}
+    .endTurnBtn{width:100%;padding:10px 12px;border:none;border-radius:13px;cursor:pointer;background:linear-gradient(180deg,#d9e6a6,#7f934b);color:#20190c;font-weight:950;box-shadow:0 10px 20px rgba(0,0,0,.22)}
+    .endTurnBtn:hover{filter:brightness(1.07)}
+    .gameLog{max-height:128px;overflow:auto;margin-top:10px;display:grid;gap:6px;padding-right:4px}
+    .logLine{padding:7px 9px;border-radius:11px;background:rgba(255,255,255,.045);border:1px solid rgba(255,236,201,.08);color:#e9d0a8;font-size:12px;line-height:1.35}
+    .devPanel{margin-top:13px;padding:12px;border-radius:17px;background:rgba(31,20,13,.42);border:1px solid rgba(232,200,154,.13)}
+    .devPanel h4{margin:0 0 8px;color:var(--gold);font-size:17px}
+    .devGrid{display:grid;gap:9px}
+    .devCard{padding:10px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,236,201,.1)}
+    .devTop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
+    .devTop strong{color:#fff4df;font-size:14px}
+    .levelBadge{font-size:12px;color:#ffe2ad;padding:4px 7px;border-radius:999px;background:rgba(243,208,144,.12);border:1px solid rgba(243,208,144,.22);white-space:nowrap}
+    .devEffect{font-size:12px;color:#d9c2a0;line-height:1.35;margin-bottom:8px}
+    .costLine{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+    .costTag{font-size:12px;padding:4px 7px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,236,201,.1);color:#f5dfbc}
+    .upgradeBtn{width:100%;margin-top:5px;padding:8px 10px;border:none;border-radius:11px;cursor:pointer;background:linear-gradient(180deg,#f1c47d,#a96e37);color:#25150c;font-weight:900}
+    .upgradeBtn:disabled{cursor:not-allowed;opacity:.48;filter:grayscale(.3);background:rgba(255,255,255,.14);color:#d9c4a5}
+     .upgradeHint{margin-top:8px;color:#d4b78d;font-size:12px;line-height:1.35}
+    .actionPanel{margin-top:12px;padding:14px;border-radius:18px;background:linear-gradient(180deg,rgba(91,58,34,.78),rgba(31,20,13,.76));border:1px solid rgba(243,208,144,.28);box-shadow:inset 0 0 0 1px rgba(255,255,255,.035),0 12px 24px rgba(0,0,0,.18)}
+    .actionHeader{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+    .actionHeader h3{margin:0;color:#ffe0a6;font-size:20px}.actionHeader p{margin:4px 0 0;color:#d9c2a0;font-size:13px;line-height:1.35}
+    .statRow{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 10px}
+    .statPill{padding:6px 9px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,236,201,.12);color:#f9e8cf;font-size:12px;font-weight:800}
+    .actionPanel .devPanel{margin-top:10px;background:rgba(16,10,6,.35);border-color:rgba(255,236,201,.18)}
+    .actionPanel .devGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .battlePanel{margin-top:12px;padding:12px;border-radius:17px;background:rgba(86,31,23,.38);border:1px solid rgba(255,166,134,.22)}
+    .battlePanel h4{margin:0 0 8px;color:#ffd0bc;font-size:17px}.battleHint{color:#e4bba9;font-size:12px;line-height:1.35;margin-bottom:9px}
+    .battleGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .targetCard{padding:10px;border-radius:14px;background:rgba(255,255,255,.055);border:1px solid rgba(255,236,201,.12)}
+    .targetTop{display:flex;justify-content:space-between;gap:8px;color:#fff4df;font-weight:900;font-size:13px;margin-bottom:6px}
+    .chanceWrap{height:9px;border-radius:999px;background:rgba(0,0,0,.28);overflow:hidden;border:1px solid rgba(255,255,255,.08);margin:6px 0 7px}.chanceFill{height:100%;background:linear-gradient(90deg,#d8895d,#f1c47d)}
+    .targetMeta{font-size:12px;color:#d8bc92;line-height:1.35}.attackBtn{width:100%;margin-top:8px;padding:8px 10px;border:none;border-radius:11px;cursor:pointer;background:linear-gradient(180deg,#ffb08a,#b55036);color:#241008;font-weight:950}.attackBtn:hover{filter:brightness(1.07)}.attackBtn:disabled{cursor:not-allowed;opacity:.5;filter:grayscale(.35);background:rgba(255,255,255,.14);color:#e2c2b4}
+    .lossText{color:#ffc1aa;font-size:12px;line-height:1.35;margin-top:6px}.emptyAction{padding:12px;border-radius:14px;background:rgba(255,255,255,.045);border:1px dashed rgba(255,236,201,.18);color:#d9c2a0;font-size:13px;line-height:1.45}
+    .battleFx{position:fixed;inset:0;z-index:9999;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden;animation:battleFxFade 1.45s ease forwards}
+    .battleFx::before{content:'';position:absolute;inset:0;opacity:.78;animation:battleFxGlow 1.25s ease forwards}
+    .battleFx.victory::before{background:radial-gradient(circle at 50% 45%,rgba(255,224,147,.46),rgba(145,91,30,.14) 38%,rgba(0,0,0,0) 72%)}
+    .battleFx.defeat::before{background:radial-gradient(circle at 50% 45%,rgba(255,83,73,.30),rgba(67,15,14,.26) 43%,rgba(0,0,0,0) 74%)}
+    .battleFxCard{position:relative;padding:18px 24px;border-radius:22px;text-align:center;min-width:min(430px,86vw);box-shadow:0 24px 70px rgba(0,0,0,.42);backdrop-filter:blur(8px);animation:battleCardPop 1.05s cubic-bezier(.18,.89,.28,1.18) forwards}
+    .battleFx.victory .battleFxCard{background:linear-gradient(180deg,rgba(91,61,25,.94),rgba(39,24,12,.86));border:2px solid rgba(255,225,149,.68);color:#fff4d8}
+    .battleFx.defeat .battleFxCard{background:linear-gradient(180deg,rgba(88,29,22,.94),rgba(31,13,11,.88));border:2px solid rgba(255,142,119,.62);color:#ffe2d7}
+    .battleFxIcon{font-size:44px;line-height:1;margin-bottom:6px;text-shadow:0 0 18px rgba(255,236,190,.55)}
+    .battleFxTitle{font-size:clamp(26px,3vw,42px);font-weight:1000;letter-spacing:1px;text-transform:uppercase}
+    .battleFxSub{margin-top:6px;font-size:14px;color:#ead0ad;font-weight:700}
+    .battleFxParticle{position:absolute;left:50%;top:50%;font-size:22px;font-weight:900;opacity:0;filter:drop-shadow(0 0 8px rgba(255,235,180,.65));animation:particleBurst 1.18s ease-out var(--d,0ms) forwards;transform:translate(-50%,-50%) rotate(var(--r,0deg))}
+    .battleFx.defeat .battleFxParticle{filter:drop-shadow(0 0 7px rgba(255,98,83,.45));color:#ffb4a3}
+    .marker.battle-captured circle.core{animation:capturePulse 1.15s ease-out}
+    .marker.battle-repelled{animation:markerShake .58s ease-in-out}
+    .marker.battle-repelled circle.core{animation:defeatPulse 1s ease-out}
+    @keyframes battleFxFade{0%{opacity:0}10%{opacity:1}78%{opacity:1}100%{opacity:0}}
+    @keyframes battleFxGlow{0%{transform:scale(.88)}55%{transform:scale(1.04)}100%{transform:scale(1.12)}}
+    @keyframes battleCardPop{0%{transform:scale(.75) translateY(14px);opacity:0}18%{opacity:1}55%{transform:scale(1.04) translateY(0)}100%{transform:scale(.98) translateY(-2px)}}
+    @keyframes particleBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(var(--r,0deg))}16%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x,0px)),calc(-50% + var(--y,0px))) scale(1.08) rotate(calc(var(--r,0deg) + 210deg))}}
+    @keyframes capturePulse{0%{filter:drop-shadow(0 0 0 rgba(255,226,149,0));transform:scale(1)}35%{filter:drop-shadow(0 0 20px rgba(255,226,149,.9));transform:scale(1.55)}100%{filter:drop-shadow(0 0 0 rgba(255,226,149,0));transform:scale(1)}}
+    @keyframes markerShake{0%,100%{transform:translate(0,0)}18%{transform:translate(-4px,1px)}36%{transform:translate(4px,-1px)}54%{transform:translate(-3px,-1px)}72%{transform:translate(3px,1px)}}
+    @keyframes defeatPulse{0%{filter:drop-shadow(0 0 0 rgba(255,96,76,0));transform:scale(1)}38%{filter:drop-shadow(0 0 16px rgba(255,96,76,.85));transform:scale(1.32)}100%{filter:drop-shadow(0 0 0 rgba(255,96,76,0));transform:scale(1)}}
+    @media (max-width:950px){.actionPanel .devGrid,.battleGrid{grid-template-columns:1fr}}
+    @media (max-width:650px){.inventoryGrid{grid-template-columns:1fr}.invRows{grid-template-columns:1fr}}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+    .mapCard{overflow:hidden}
+    .mapHeader{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid rgba(235,205,162,.12)}
+    .mapHeader .sub{color:var(--muted);font-size:14px}
+    .mapWrap{position:relative;padding:12px;overflow:hidden}
+    .mapViewport{position:relative;overflow:hidden;border-radius:18px;cursor:grab}
+    .mapViewport.dragging{cursor:grabbing}
+    svg{width:100%;height:auto;display:block;border-radius:18px;background:linear-gradient(180deg,var(--ocean),var(--ocean2));transform-origin:0 0;will-change:transform;user-select:none}
+    .zoomControls{position:absolute;right:22px;top:22px;display:grid;gap:8px;z-index:25}
+    .zoomBtn{width:42px;height:42px;border:none;border-radius:12px;background:rgba(47,29,18,.92);color:var(--gold);font-size:22px;line-height:1;cursor:pointer;border:1px solid rgba(242,206,157,.24);box-shadow:0 10px 22px rgba(0,0,0,.28)}
+    .zoomBtn:hover{background:rgba(77,50,31,.98)}
+    .zoomHint{position:absolute;left:22px;bottom:18px;z-index:25;padding:8px 12px;border-radius:12px;background:rgba(39,24,15,.85);border:1px solid rgba(242,206,157,.18);color:#edd8b8;font-size:12px}
+    .infoBox{padding:18px;position:sticky;top:16px}
+    .infoBox p{color:var(--muted);line-height:1.55}
+    .infoCard{margin-top:12px;padding:14px;border-radius:18px;background:rgba(31,20,13,.55);border:1px solid rgba(232,200,154,.13)}
+    .infoTitle{margin:0 0 8px;font-size:28px;color:var(--gold)}
+    .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+    .meta span{font-size:13px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(243,215,175,.11);color:#f7e8d1}
+    .resources{display:grid;gap:10px;margin-top:12px}
+    .res{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center;padding:10px;border-radius:14px;background:linear-gradient(180deg, rgba(107,73,43,.55), rgba(60,38,23,.68));border:1px solid rgba(236,201,150,.13)}
+    .resText strong{display:block;color:#fff6ea;font-size:15px}
+    .resText span{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+    .resIcon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;background:linear-gradient(180deg, rgba(255,240,214,.12), rgba(255,240,214,.03));border:1px solid rgba(255,236,201,.2);box-shadow: inset 0 0 12px rgba(255,234,204,.05)}
+
+    .economyPanel{margin-top:16px;padding:18px}
+    .economyPanel h2{margin:0 0 10px;color:var(--gold);font-size:24px}
+    .economyPanel p{color:var(--muted);line-height:1.55;margin:8px 0 14px}
+    .economyIntro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 16px}
+    .econSummary{padding:12px;border-radius:16px;background:rgba(31,20,13,.5);border:1px solid rgba(232,200,154,.13)}
+    .econSummary strong{display:block;color:#fff4df;margin-bottom:4px}
+    .econSummary span{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+    .categoryGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .econCol{padding:12px;border-radius:18px;background:linear-gradient(180deg, rgba(107,73,43,.42), rgba(45,29,18,.62));border:1px solid rgba(236,201,150,.14)}
+    .econCol h3{margin:0 0 10px;color:var(--gold);font-size:17px}
+    .econList{display:grid;gap:8px}
+    .econItem{padding:9px;border-radius:13px;background:rgba(255,255,255,.045);border:1px solid rgba(255,236,201,.1)}
+    .econName{font-weight:700;color:#fff8ed;margin-bottom:6px;display:flex;gap:7px;align-items:center}
+    .scoreTags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+    .tag{font-size:12px;padding:4px 7px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,236,201,.12);color:#f7e6cc}
+    .tag.primary{background:rgba(243,208,144,.16);border-color:rgba(243,208,144,.35);color:#ffe3a9}
+    .scoreGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+    .scoreBox{padding:9px 10px;border-radius:13px;background:rgba(255,255,255,.05);border:1px solid rgba(255,236,201,.11)}
+    .scoreBox strong{display:block;color:#fff4df;font-size:14px}
+    .scoreBox span{color:var(--gold);font-weight:800;font-size:20px}
+    .resourceNote{margin-top:7px;color:#d8bc92;font-size:12px;line-height:1.35}
+    @media (max-width:1100px){.economyIntro,.categoryGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:650px){.economyIntro,.categoryGrid,.scoreGrid{grid-template-columns:1fr}}
+
+    .tooltip{display:none;position:absolute;z-index:35;width:min(268px,36vw);max-width:268px;padding:10px 11px;border-radius:15px;background:linear-gradient(180deg, rgba(45,28,17,.96), rgba(30,19,12,.96));border:1px solid rgba(243,208,144,.32);box-shadow:0 14px 30px rgba(0,0,0,.38), inset 0 0 0 1px rgba(255,245,220,.045);color:#fff6e9;pointer-events:none;opacity:0;transform:translateY(6px) scale(.98);transition:opacity .15s ease, transform .15s ease;backdrop-filter:blur(8px)}
+    .tooltip.visible{display:block;opacity:1;transform:translateY(0) scale(1)}
+    .hoverTipTitle{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;color:var(--gold);font-size:15px;font-weight:950;letter-spacing:.2px}
+    .hoverTipOwner{font-size:11px;padding:4px 7px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,236,201,.12);color:#f5dbc0;white-space:nowrap}
+    .hoverTipRow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
+    .hoverTipStat{padding:7px;border-radius:11px;background:rgba(255,255,255,.055);border:1px solid rgba(255,236,201,.12);font-size:12px;color:#e9cfab;line-height:1.25}
+    .hoverTipStat strong{display:block;color:#fff5df;font-size:13px;margin-bottom:2px}
+    .hoverTipIncome{margin-top:7px;padding:7px 8px;border-radius:11px;background:rgba(243,208,144,.10);border:1px solid rgba(243,208,144,.20);font-size:12px;color:#ffe7b7;line-height:1.35}
+    .hoverTipResources{margin-top:7px;color:#dcc19e;font-size:11.5px;line-height:1.35}
+    .marker{cursor:pointer}
+    .marker circle.core{transition:transform .16s ease, filter .16s ease}
+    .marker:hover circle.core,.marker.active circle.core{transform:scale(1.18);filter:drop-shadow(0 0 8px rgba(255,240,214,.7))}
+    .marker.neighbor circle.core{transform:scale(1.08);filter:drop-shadow(0 0 7px rgba(192,238,226,.58))}
+    .marker.attack-target circle.core{transform:scale(1.16);stroke:#ffd0bc;stroke-width:2.6px;filter:drop-shadow(0 0 10px rgba(255,119,86,.72))}
+    .marker .ownerHalo{opacity:0;fill:none;stroke-width:4;pointer-events:none;transition:opacity .2s ease, filter .2s ease}
+    .marker .ownerBadge{opacity:0;font-size:9px;font-weight:950;paint-order:stroke;stroke-width:2.6px;dominant-baseline:middle;text-anchor:middle;pointer-events:none;transition:opacity .2s ease, fill .2s ease}
+    .marker.owner-p1 .ownerHalo{opacity:.86;stroke:#75c1ff;filter:drop-shadow(0 0 7px rgba(117,193,255,.65))}
+    .marker.owner-p2 .ownerHalo{opacity:.86;stroke:#ff9877;filter:drop-shadow(0 0 7px rgba(255,152,119,.58))}
+    .marker.owner-p1 .ownerBadge{opacity:1;fill:#dff1ff;stroke:#102336}
+    .marker.owner-p2 .ownerBadge{opacity:1;fill:#ffe4dc;stroke:#32180f}
+    .marker text.civLabel{font-size:10.8px;fill:#fffaf1;paint-order:stroke;stroke:#1f120b;stroke-width:3.4px;letter-spacing:.24px;pointer-events:none;opacity:1;transition:font-size .22s ease, opacity .22s ease, fill .22s ease, stroke-width .22s ease, filter .22s ease;font-weight:900;dominant-baseline:middle;text-anchor:middle;filter:drop-shadow(0 0 3px rgba(0,0,0,.45))}
+    .marker.neighbor text.civLabel{font-size:14.2px;fill:#bff0e8;stroke:#13201c;stroke-width:4.4px;letter-spacing:.35px;filter:drop-shadow(0 0 8px rgba(174,239,224,.55))}
+    .marker.active text.civLabel{font-size:20px;fill:#ffe7a8;stroke:#241409;stroke-width:5.4px;font-weight:900;letter-spacing:.5px;opacity:1;filter:drop-shadow(0 0 10px rgba(255,229,170,.62))}
+    .continent{fill:var(--land);stroke:var(--land-stroke);stroke-width:2.2}
+    .territoryArea{stroke-width:2.4;opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:center;transform:scale(.94);transition:opacity .4s ease, transform .42s cubic-bezier(.22,.61,.36,1), filter .35s ease;filter:drop-shadow(0 0 0 rgba(255,235,204,0))}
+    .territoryArea.active{opacity:.44;transform:scale(1);filter:drop-shadow(0 0 12px rgba(255,235,204,.22))}
+    .territoryArea.owned{opacity:.16;transform:scale(1);stroke-width:3.1}
+    .territoryArea.owned.owner-p1{fill:#3b7db7;stroke:#75c1ff}
+    .territoryArea.owned.owner-p2{fill:#b75c42;stroke:#ff9877}
+    .territoryArea.owned.active{opacity:.52;filter:drop-shadow(0 0 14px rgba(255,235,204,.24))}
+    .territoryArea.attackable{opacity:.34;transform:scale(1);stroke:#ffb08a;stroke-width:3.2;filter:drop-shadow(0 0 10px rgba(255,116,80,.35))}
+    .routeLine{fill:none;stroke:rgba(244,216,170,.30);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;opacity:.55;transition:opacity .24s ease, stroke .24s ease, stroke-width .24s ease, filter .24s ease;pointer-events:none}
+    .routeLine.ocean{stroke:rgba(191,225,255,.34);stroke-dasharray:6 6}
+    .routeLine.active{stroke:rgba(255,231,187,.96);stroke-width:2.3;opacity:1;filter:drop-shadow(0 0 7px rgba(255,225,170,.35))}
+    .routeLine.ocean.active{stroke:rgba(196,232,255,.96)}
+    .grid line{stroke:rgba(255,234,199,.08);stroke-width:1}
+    .seaLabel{fill:#d6b186;opacity:.48;font-size:20px;letter-spacing:3px;font-style:italic}
+    footer{margin-top:12px;text-align:center;color:#c9a982;font-size:13px}
+
+
+    /* Ana oynanış kadrajı: harita + komuta paneli aynı ekranda */
+    .playFrame{display:grid;grid-template-columns:minmax(560px,1fr) minmax(285px,330px) minmax(360px,430px);gap:14px;align-items:start;margin-bottom:14px}
+    .playFrame .mapCard{height:calc(100vh - 112px);min-height:640px;display:flex;flex-direction:column;overflow:hidden}
+    .playFrame .mapHeader{padding:10px 14px;flex:0 0 auto}
+    .playFrame .mapHeader .sub{font-size:12px;line-height:1.3}
+    .playFrame .mapWrap{flex:1;min-height:0;padding:10px;display:flex;overflow:hidden}
+    .playFrame .mapViewport{flex:1;min-height:0;height:100%}
+    .playFrame svg{width:100%;height:100%;}
+    .commandPanel{height:calc(100vh - 112px);min-height:640px;overflow:auto;position:sticky;top:92px;padding:14px;scrollbar-width:thin}
+    .tacticalPanel{height:calc(100vh - 112px);min-height:640px;overflow:hidden;position:sticky;top:92px;padding:14px;display:flex;flex-direction:column;gap:10px;border:2px solid rgba(255,198,135,.24);box-shadow:0 18px 36px rgba(0,0,0,.28), inset 0 0 0 1px rgba(255,236,201,.04)}
+    .tacticalHead{flex:0 0 auto;padding:10px 12px;border-radius:15px;background:linear-gradient(180deg,rgba(143,72,44,.35),rgba(31,20,13,.45));border:1px solid rgba(255,198,135,.18)}
+    .tacticalHead strong{display:block;color:#ffe0a6;font-size:18px;margin-bottom:3px}
+    .tacticalHead span{display:block;color:#d6b999;font-size:12px;line-height:1.25}
+    .tacticalPanel .actionPanel{margin:0;padding:12px;border-width:2px;flex:1 1 auto;min-height:0;overflow:auto;box-shadow:0 0 0 1px rgba(255,236,201,.05),0 14px 28px rgba(0,0,0,.22)}
+    .commandPanel h2{font-size:18px;margin-bottom:8px}
+    .commandPanel .playerGrid{grid-template-columns:1fr;gap:8px;margin:8px 0}
+    .commandPanel .giftList{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+    .commandPanel .giftCiv{font-size:12px;padding:6px 7px}
+    .commandPanel .inventoryGrid{grid-template-columns:1fr;gap:8px;margin-top:8px}
+    .commandPanel .invRows{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+    .commandPanel .invItem{padding:7px 8px}
+    .commandPanel .invItem strong{font-size:11px}
+    .commandPanel .invItem span{font-size:17px}
+    .commandPanel .actionPanel{margin-top:10px;padding:12px;border-width:2px;box-shadow:0 0 0 1px rgba(255,236,201,.05),0 14px 28px rgba(0,0,0,.22)}
+    .tacticalPanel .actionPanel{margin-top:0;padding:12px;border-width:2px;box-shadow:0 0 0 1px rgba(255,236,201,.05),0 14px 28px rgba(0,0,0,.22)}
+    .commandPanel .actionHeader h3{font-size:18px}
+    .commandPanel .actionHeader p{font-size:12px}
+    .commandPanel .actionPanel .devGrid{grid-template-columns:1fr;gap:8px}
+    .tacticalPanel .actionHeader h3{font-size:18px}
+    .tacticalPanel .actionHeader p{font-size:12px}
+    .tacticalPanel .actionPanel .devGrid{grid-template-columns:1fr;gap:8px}
+    .commandPanel .upgradeCard{padding:10px}
+    .commandPanel .battleGrid{grid-template-columns:1fr;max-height:220px;overflow:auto;padding-right:4px}
+    .tacticalPanel .battleGrid{grid-template-columns:1fr;max-height:280px;overflow:auto;padding-right:4px}
+    .commandPanel .turnControls{grid-template-columns:1fr;gap:8px;margin-top:10px}
+    .commandPanel .startRule{font-size:12px;padding:9px;margin-top:9px}
+    .topGameHeader{padding:10px 14px;margin-bottom:12px}
+    .topTitleBlock p{max-width:760px}
+    .infoBox{position:static}
+    @media (max-width:1250px){
+      .playFrame{grid-template-columns:1fr}
+      .playFrame .mapCard,.commandPanel,.tacticalPanel{height:auto;min-height:0;position:static}
+      .playFrame .mapViewport{height:auto;min-height:420px}
+      .playFrame svg{height:auto}
+      .commandPanel .playerGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .commandPanel .inventoryGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .commandPanel .actionPanel .devGrid,.tacticalPanel .actionPanel .devGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .commandPanel .battleGrid,.tacticalPanel .battleGrid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}
+    }
+    @media (max-width:760px){
+      .playFrame{gap:10px}
+      .commandPanel .playerGrid,.commandPanel .inventoryGrid,.commandPanel .actionPanel .devGrid,.commandPanel .battleGrid,.tacticalPanel .actionPanel .devGrid,.tacticalPanel .battleGrid{grid-template-columns:1fr}
+      .commandPanel .giftList{grid-template-columns:1fr}
+      .commandPanel .invRows{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .playFrame .mapViewport{min-height:360px}
+    }
+
+    .topGameHeader{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:14px;padding:14px 16px;position:sticky;top:10px;z-index:40}
+    .topTitleBlock h1{margin:0;color:var(--gold);font-size:clamp(24px,3.2vw,36px);letter-spacing:.7px}
+    .topTitleBlock p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.35}
+    .gameplayHero{margin-bottom:16px}.gameplayHero .gameBox{flex:1 1 100%}
+    .utilityDock{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .utilityBtn{border:1px solid rgba(243,208,144,.24);background:rgba(255,255,255,.065);color:#f7e6cc;border-radius:12px;padding:10px 12px;font-weight:900;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.16)}
+    .utilityBtn:hover{background:rgba(243,208,144,.14);transform:translateY(-1px)}
+    .utilityBtn.primary{background:linear-gradient(180deg,#f1c47d,#b77b3f);color:#25150c;border-color:rgba(255,236,201,.4)}
+    .soundBtn{min-width:142px;background:linear-gradient(180deg,rgba(111,87,58,.92),rgba(47,29,18,.92));border-color:rgba(243,208,144,.34)}
+    .soundBtn.playing{background:linear-gradient(180deg,#e5c783,#7f5d32);color:#21150b;border-color:rgba(255,236,201,.48)}
+    .soundBtn.muted{background:rgba(255,255,255,.045);color:#c8af90;filter:grayscale(.25)}
+    .soundBtn.needsTap{animation:soundPulse 1.65s ease-in-out infinite}
+    @keyframes soundPulse{0%,100%{box-shadow:0 8px 18px rgba(0,0,0,.16)}50%{box-shadow:0 0 0 3px rgba(243,208,144,.18),0 12px 24px rgba(0,0,0,.22)}}
+    .drawerBackdrop{position:fixed;inset:0;background:rgba(10,6,3,.58);backdrop-filter:blur(3px);z-index:90}
+    .infoDrawer{position:fixed;right:18px;top:18px;bottom:18px;width:min(560px,calc(100vw - 36px));overflow:auto;z-index:100;padding:18px;border-radius:22px;background:linear-gradient(180deg,rgba(78,51,31,.98),rgba(34,21,13,.98));border:1px solid rgba(243,208,144,.24);box-shadow:0 28px 70px rgba(0,0,0,.48);transform:translateX(calc(100% + 32px));opacity:0;pointer-events:none;transition:transform .22s ease,opacity .22s ease}
+    .infoDrawer.open{transform:translateX(0);opacity:1;pointer-events:auto}
+    .wideDrawer{width:min(980px,calc(100vw - 36px))}
+    .drawerHead{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(243,208,144,.16)}
+    .drawerHead h2{margin:0;color:var(--gold);font-size:24px}.drawerHead p{margin:6px 0 0;color:var(--muted);line-height:1.45;font-size:14px}
+    .drawerClose{width:40px;height:40px;border-radius:13px;border:1px solid rgba(255,236,201,.2);background:rgba(0,0,0,.2);color:#ffe0a6;font-size:28px;line-height:1;cursor:pointer;flex:0 0 auto}
+    .drawerClose:hover{background:rgba(255,255,255,.08)}
+    .guideGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .guideCard{padding:12px;border-radius:16px;background:rgba(255,255,255,.055);border:1px solid rgba(255,236,201,.11)}
+    .guideCard strong{display:block;color:#fff4df;margin-bottom:6px}.guideCard span{display:block;color:#d9c2a0;font-size:13px;line-height:1.45}
+    .drawerLog{max-height:none;overflow:visible;margin-top:0}.drawerLog:empty::before{content:'Henüz oyun kaydı yok.';display:block;color:#d8bc92;padding:12px;border-radius:14px;background:rgba(255,255,255,.045);border:1px dashed rgba(255,236,201,.16)}
+    .drawerEconomy{margin-top:0;padding:0;background:transparent;border:0;box-shadow:none}.drawerEconomy .economyIntro{margin-top:0}.drawerLegend{font-size:15px;gap:12px}.drawerLegend .legendItem{padding:10px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,236,201,.1)}
+    @media (max-width:900px){.topGameHeader{position:static;align-items:flex-start;flex-direction:column}.utilityDock{justify-content:flex-start}.guideGrid{grid-template-columns:1fr}}
+    @media (max-width:1100px){.layout{grid-template-columns:1fr}.infoBox{position:static}}
+    @media (max-width:720px){.wrap{padding:10px}.mapHeader{flex-direction:column;align-items:flex-start}.zoomHint{display:none}.zoomControls{right:16px;top:16px}.zoomBtn{width:38px;height:38px}.playerGrid{grid-template-columns:1fr}}
+
+
+    /* Daha oynanabilir tek ekran düzeni + sadeleştirme */
+    @media (min-width:1001px){
+      html,body{height:100%;overflow:hidden}
+      body{min-height:100vh}
+      .wrap{height:100vh;max-width:none;padding:8px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+      .topGameHeader{position:static;margin:0;padding:8px 10px;flex:0 0 auto;border-radius:16px}
+      .topTitleBlock h1{font-size:23px;line-height:1.05}
+      .topTitleBlock p{display:none}
+      .utilityDock{gap:6px;flex-wrap:nowrap;align-items:center}
+      .utilityBtn{padding:7px 9px;border-radius:10px;font-size:12px;white-space:nowrap;box-shadow:0 6px 12px rgba(0,0,0,.14)}
+      .soundBtn{min-width:118px}
+      .playFrame{flex:1 1 auto;min-height:0;height:auto;margin:0;display:grid;grid-template-columns:minmax(500px,1fr) minmax(270px,320px) minmax(360px,430px);gap:8px;align-items:stretch;overflow:hidden}
+      .playFrame .mapCard,.commandPanel,.tacticalPanel{height:100%;min-height:0;position:static;top:auto;border-radius:16px}
+      .playFrame .mapCard{display:flex;flex-direction:column}
+      .playFrame .mapHeader{padding:7px 10px;min-height:0}
+      .playFrame .mapHeader strong{font-size:16px!important}
+      .playFrame .mapHeader .sub,.zoomHint,.startRule,footer{display:none!important}
+      .playFrame .mapWrap{padding:7px;flex:1;min-height:0;display:flex}
+      .playFrame .mapViewport{height:100%;min-height:0;flex:1;border-radius:14px}
+      .playFrame svg{width:100%;height:100%}
+      .zoomControls{right:14px;top:14px;gap:6px}
+      .zoomBtn{width:34px;height:34px;border-radius:10px;font-size:19px}
+      .commandPanel{padding:9px;overflow:hidden;display:flex;flex-direction:column;gap:7px}
+      .tacticalPanel{padding:9px;overflow:hidden;display:flex;flex-direction:column;gap:7px}
+      .tacticalHead{padding:8px 10px;border-radius:12px}
+      .tacticalHead strong{font-size:15px}.tacticalHead span{font-size:11px}
+      .commandPanel h2{display:none}
+      .turnBar{margin:0;padding:7px 9px;gap:5px;border-radius:12px;flex:0 0 auto}
+      .turnBar strong{font-size:13px}.turnBar span{font-size:11px}
+      .commandPanel .playerGrid{grid-template-columns:1fr;gap:6px;margin:0;flex:0 0 auto}
+      .playerBlock{padding:7px;border-radius:12px}
+      .playerTitle{font-size:12px;margin-bottom:5px;gap:5px}.ownerDot{width:9px;height:9px}
+      .commandPanel .giftList{grid-template-columns:1fr;gap:3px}
+      .commandPanel .giftCiv{font-size:11px;padding:4px 6px;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .giftCiv small{display:none}
+      .commandPanel .inventoryGrid{grid-template-columns:1fr;gap:6px;margin:0;flex:0 0 auto}
+      .inventoryCard{padding:7px;border-radius:12px}.inventoryTitle{font-size:12px;margin-bottom:5px}
+      .commandPanel .invRows{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+      .commandPanel .invItem{padding:5px 6px;font-size:10px;border-radius:8px}
+      .commandPanel .invItem strong{font-size:14px}.incomePreview{display:none}.turnIncomeMini{grid-template-columns:1fr 1fr;gap:5px;min-width:0;flex-basis:100%}.turnIncomeCard{padding:5px 6px;font-size:10px}.turnIncomeCard b,.turnIncomeCard span{font-size:10px!important}
+      .tacticalPanel .actionPanel{margin:0;padding:9px;flex:1 1 auto;min-height:0;overflow:auto;border-radius:14px}
+      .actionHeader{margin-bottom:6px}.tacticalPanel .actionHeader h3{font-size:16px}.tacticalPanel .actionHeader p{display:none}
+      .statRow{gap:5px;margin:5px 0 7px}.statPill{font-size:11px;padding:5px 7px}
+      .actionPanel .devPanel,.battlePanel{margin-top:8px;padding:8px;border-radius:13px}
+      .devPanel h4,.battlePanel h4{font-size:14px;margin-bottom:6px}.battleHint,.devEffect,.upgradeHint,.targetMeta,.lossText{font-size:11px;line-height:1.25}
+      .tacticalPanel .actionPanel .devGrid{grid-template-columns:1fr;gap:6px}
+      .devCard,.targetCard{padding:7px;border-radius:11px}.devTop strong,.targetTop{font-size:12px}.levelBadge,.costTag{font-size:10px;padding:3px 5px}
+      .upgradeBtn,.attackBtn{padding:7px 8px;border-radius:9px;font-size:12px}
+      .tacticalPanel .battleGrid{grid-template-columns:1fr;max-height:240px;overflow:auto;gap:6px}
+      .turnControls{margin:0!important;display:grid;grid-template-columns:1fr 1fr!important;gap:6px;flex:0 0 auto}
+      .endTurnBtn,.startBtn{margin:0;padding:8px 9px;border-radius:10px;font-size:12px;line-height:1.15}
+      .infoDrawer{top:8px;right:8px;bottom:8px;border-radius:18px;padding:14px}
+    }
+    @media (max-height:760px) and (min-width:1001px){
+      .topGameHeader{padding:6px 9px}.topTitleBlock h1{font-size:20px}.utilityBtn{padding:6px 8px;font-size:11px}
+      .commandPanel,.tacticalPanel{padding:7px;gap:5px}.playerBlock,.inventoryCard{padding:6px}.commandPanel .giftCiv{font-size:10px;padding:3px 5px}
+      .commandPanel .invItem strong{font-size:12px}.statPill{font-size:10px;padding:4px 6px}
+      .tacticalPanel .battleGrid{max-height:190px}.devCard,.targetCard{padding:6px}.actionPanel .devPanel,.battlePanel{padding:7px;margin-top:6px}
+    }
+
+
+    /* Napolyon'un Fikri: kazanma yüzdesi paneli */
+    .napoleonBtn{background:linear-gradient(180deg,rgba(243,208,144,.18),rgba(90,59,33,.78));border-color:rgba(243,208,144,.38)}
+    .napoleonPanel{display:grid;gap:14px}
+    .napoleonGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .napoleonCard{position:relative;overflow:hidden;padding:16px;border-radius:18px;background:rgba(255,255,255,.055);border:1px solid rgba(255,236,201,.13);box-shadow:inset 0 0 0 1px rgba(255,255,255,.035)}
+    .napoleonCard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:var(--chance,50%);opacity:.22;transition:width .28s ease;background:linear-gradient(90deg,rgba(243,208,144,.72),rgba(243,208,144,.06))}
+    .napoleonCard.leader{border-color:rgba(243,208,144,.58);box-shadow:0 0 0 1px rgba(243,208,144,.20),0 18px 36px rgba(0,0,0,.24)}
+    .napoleonCard.p1::before{background:linear-gradient(90deg,rgba(117,193,255,.82),rgba(117,193,255,.05))}
+    .napoleonCard.p2::before{background:linear-gradient(90deg,rgba(255,152,119,.82),rgba(255,152,119,.05))}
+    .napoleonCard span,.napoleonCard strong{position:relative;z-index:1;display:block}
+    .napoleonCard span{color:#f7e5c9;font-weight:900;margin-bottom:8px}
+    .napoleonCard strong{font-size:44px;line-height:1;color:#ffe0a6;letter-spacing:.4px;text-shadow:0 3px 12px rgba(0,0,0,.28)}
+    .napoleonCard small{position:relative;z-index:1;display:block;margin-top:8px;color:#d7bd99;font-size:12px;font-weight:800}
+    .napoleonMiniNote{padding:10px 12px;border-radius:14px;background:rgba(31,20,13,.45);border:1px solid rgba(255,236,201,.10);color:#d8bc92;font-size:12px;line-height:1.4}
+    @media (max-width:560px){.napoleonGrid{grid-template-columns:1fr}.napoleonCard strong{font-size:38px}}
+
+
+    /* Oyuncu isim ekranı ve tur geçiş efekti */
+    .playerSetupOverlay{position:fixed;inset:0;z-index:12000;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 50% 35%,rgba(243,208,144,.20),rgba(23,13,7,.90) 52%,rgba(9,5,3,.96));backdrop-filter:blur(9px)}
+    .playerSetupOverlay.hidden{display:none}
+    .playerSetupCard{width:min(520px,94vw);border-radius:26px;padding:22px;background:linear-gradient(180deg,rgba(79,51,30,.97),rgba(36,23,14,.98));border:1px solid rgba(243,208,144,.34);box-shadow:0 28px 80px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.05);text-align:center}
+    .playerSetupCard h2{margin:0 0 8px;color:var(--gold);font-size:clamp(26px,3vw,38px);letter-spacing:.6px}
+    .playerSetupCard p{margin:0 0 16px;color:#ddc29d;line-height:1.42;font-size:14px}
+    .nameInputGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 16px;text-align:left}
+    .nameField{display:grid;gap:7px;padding:12px;border-radius:18px;background:rgba(255,255,255,.055);border:1px solid rgba(255,236,201,.13)}
+    .nameField label{font-weight:950;color:#fff4df;font-size:13px;display:flex;align-items:center;gap:7px}
+    .nameField input{width:100%;padding:11px 12px;border-radius:13px;border:1px solid rgba(255,236,201,.24);outline:none;background:rgba(30,19,12,.82);color:#fff6e9;font-weight:900;font-size:15px}
+    .nameField input:focus{border-color:rgba(243,208,144,.78);box-shadow:0 0 0 3px rgba(243,208,144,.13)}
+    .beginGameBtn{width:100%;padding:13px 15px;border:none;border-radius:16px;cursor:pointer;background:linear-gradient(180deg,#ffe1a4,#c28a3e);color:#2a1708;font-weight:1000;font-size:16px;box-shadow:0 16px 34px rgba(0,0,0,.34)}
+    .beginGameBtn:hover{filter:brightness(1.06)}
+    .setupTip{margin-top:10px;color:#bd9f78!important;font-size:12px!important}
+    .turnShiftFx{position:fixed;inset:0;z-index:11000;pointer-events:none;display:flex;align-items:center;justify-content:center;animation:turnShiftFade 1.25s ease forwards;overflow:hidden}
+    .turnShiftFx::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(243,208,144,.34),rgba(77,48,26,.24) 35%,rgba(0,0,0,0) 72%);animation:turnShiftGlow 1.05s ease forwards}
+    .turnShiftCard{position:relative;min-width:min(460px,86vw);padding:18px 24px;border-radius:24px;text-align:center;background:linear-gradient(180deg,rgba(69,45,26,.96),rgba(31,20,13,.90));border:2px solid rgba(243,208,144,.62);box-shadow:0 26px 70px rgba(0,0,0,.46);animation:turnShiftPop 1.08s cubic-bezier(.18,.89,.28,1.18) forwards}
+    .turnShiftIcon{font-size:42px;line-height:1;margin-bottom:6px;filter:drop-shadow(0 0 12px rgba(255,231,177,.55))}
+    .turnShiftTitle{font-size:clamp(25px,3vw,40px);font-weight:1000;color:#ffe1a4;letter-spacing:.7px;text-transform:uppercase;text-shadow:0 3px 16px rgba(0,0,0,.34)}
+    .turnShiftSub{margin-top:7px;color:#f6dec0;font-weight:900;font-size:14px}
+    .turnShiftRibbon{position:absolute;left:-20%;right:-20%;top:50%;height:3px;background:linear-gradient(90deg,transparent,rgba(255,226,166,.85),transparent);transform:rotate(-8deg);animation:turnRibbon 1.05s ease forwards}
+    @keyframes turnShiftFade{0%{opacity:0}10%{opacity:1}82%{opacity:1}100%{opacity:0}}
+    @keyframes turnShiftGlow{0%{transform:scale(.9)}70%{transform:scale(1.05)}100%{transform:scale(1.16)}}
+    @keyframes turnShiftPop{0%{transform:scale(.78) translateY(16px);opacity:0}18%{opacity:1}55%{transform:scale(1.04) translateY(0)}100%{transform:scale(.98) translateY(-2px)}}
+    @keyframes turnRibbon{0%{opacity:0;transform:translateX(-28%) rotate(-8deg)}35%{opacity:1}100%{opacity:0;transform:translateX(28%) rotate(-8deg)}}
+    @media (max-width:560px){.nameInputGrid{grid-template-columns:1fr}.playerSetupCard{padding:18px}.turnShiftCard{padding:16px 18px}}
+
+  
+
+    /* DÜZELTME: tur butonu her zaman görünür, medeniyet listeleri büyüdükçe kendi içinde kayar */
+    @media (min-width:1001px){
+      .playFrame{
+        grid-template-columns:minmax(560px,1fr) minmax(310px,360px) minmax(380px,440px)!important;
+        gap:10px!important;
+      }
+      .commandPanel{
+        display:flex!important;
+        flex-direction:column!important;
+        overflow:hidden!important;
+        min-width:0!important;
+      }
+      .commandPanel .turnBar{
+        order:1;
+        flex:0 0 auto!important;
+        margin:0!important;
+      }
+      .commandPanel .turnControls{
+        order:2;
+        flex:0 0 auto!important;
+        margin:6px 0!important;
+        padding:7px!important;
+        border-radius:13px!important;
+        background:linear-gradient(180deg,rgba(243,208,144,.13),rgba(31,20,13,.32));
+        border:1px solid rgba(243,208,144,.24);
+        box-shadow:0 8px 18px rgba(0,0,0,.18);
+        position:relative!important;
+        z-index:5;
+      }
+      .commandPanel .endTurnBtn{
+        padding:12px 10px!important;
+        font-size:13px!important;
+        line-height:1.15!important;
+        border-radius:12px!important;
+        box-shadow:0 0 0 2px rgba(255,255,255,.04),0 10px 18px rgba(0,0,0,.24)!important;
+      }
+      .commandPanel .startBtn{
+        padding:8px 10px!important;
+        font-size:12px!important;
+        margin-top:5px!important;
+      }
+      .commandPanel .inventoryGrid{
+        order:3;
+        flex:0 0 auto!important;
+        margin:0!important;
+      }
+      .commandPanel .playerGrid{
+        order:4;
+        flex:1 1 auto!important;
+        min-height:0!important;
+        overflow:hidden!important;
+        display:grid!important;
+        grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;
+        grid-template-columns:1fr!important;
+        gap:7px!important;
+        margin:6px 0 0!important;
+      }
+      .commandPanel .playerBlock{
+        min-height:0!important;
+        overflow:hidden!important;
+        display:flex!important;
+        flex-direction:column!important;
+      }
+      .commandPanel .playerTitle{
+        flex:0 0 auto!important;
+      }
+      .commandPanel .giftList{
+        flex:1 1 auto!important;
+        min-height:0!important;
+        overflow:auto!important;
+        padding-right:3px!important;
+        grid-template-columns:1fr!important;
+        align-content:start!important;
+        scrollbar-width:thin;
+      }
+      .commandPanel .giftCiv{
+        white-space:normal!important;
+        line-height:1.18!important;
+      }
+      .giftCivTop{
+        align-items:flex-start!important;
+      }
+      .civUpgradeBadges{
+        transform:scale(.92);
+        transform-origin:right top;
+      }
+      .tacticalPanel{
+        display:flex!important;
+        flex-direction:column!important;
+        overflow:hidden!important;
+      }
+      .tacticalPanel .actionPanel{
+        flex:1 1 auto!important;
+        min-height:0!important;
+        overflow:auto!important;
+        padding-right:10px!important;
+        scrollbar-width:thin;
+      }
+      .tacticalPanel .battleGrid{
+        max-height:none!important;
+      }
+      .tacticalPanel .devCard,.tacticalPanel .targetCard{
+        padding:9px!important;
+      }
+    }
+
+    @media (max-width:1250px) and (min-width:1001px){
+      .playFrame{
+        grid-template-columns:minmax(500px,1fr) minmax(300px,340px) minmax(360px,410px)!important;
+      }
+      .utilityBtn{font-size:11px!important;padding:7px 8px!important}
+      .soundBtn{min-width:108px!important}
+    }
+
+  
+
+    /* DÜZELTME v2: oyuncu medeniyet listeleri okunabilir kalsın; sayı artınca liste kendi içinde kaysın */
+    @media (min-width:1001px){
+      .commandPanel{
+        overflow-y:auto!important;
+        overflow-x:hidden!important;
+        scrollbar-width:thin;
+        padding-right:10px!important;
+      }
+      .commandPanel .turnBar{
+        position:sticky!important;
+        top:0!important;
+        z-index:30!important;
+        background:linear-gradient(180deg,rgba(70,45,27,.98),rgba(31,20,13,.94))!important;
+        border:1px solid rgba(243,208,144,.20)!important;
+      }
+      .commandPanel .turnControls{
+        position:sticky!important;
+        top:54px!important;
+        z-index:29!important;
+      }
+      .commandPanel .playerGrid{
+        flex:0 0 auto!important;
+        height:auto!important;
+        min-height:0!important;
+        overflow:visible!important;
+        display:grid!important;
+        grid-template-columns:1fr!important;
+        grid-template-rows:auto auto!important;
+        gap:9px!important;
+        margin:7px 0 0!important;
+      }
+      .commandPanel .playerBlock{
+        min-height:172px!important;
+        max-height:220px!important;
+        overflow:hidden!important;
+        display:flex!important;
+        flex-direction:column!important;
+        padding:10px!important;
+        border-radius:15px!important;
+      }
+      .commandPanel .playerTitle{
+        flex:0 0 auto!important;
+        font-size:14px!important;
+        line-height:1.15!important;
+        margin-bottom:7px!important;
+      }
+      .commandPanel .giftList{
+        flex:1 1 auto!important;
+        min-height:0!important;
+        max-height:none!important;
+        overflow-y:auto!important;
+        overflow-x:hidden!important;
+        padding-right:4px!important;
+        display:grid!important;
+        grid-template-columns:1fr!important;
+        gap:6px!important;
+        align-content:start!important;
+        scrollbar-width:thin;
+      }
+      .commandPanel .giftCiv{
+        min-height:44px!important;
+        padding:7px 8px!important;
+        border-radius:10px!important;
+        font-size:12px!important;
+        line-height:1.18!important;
+        white-space:normal!important;
+        overflow:visible!important;
+        text-overflow:clip!important;
+      }
+      .commandPanel .giftCivTop{
+        align-items:center!important;
+        gap:7px!important;
+        margin-bottom:4px!important;
+      }
+      .commandPanel .giftCivName{
+        min-width:0!important;
+        white-space:normal!important;
+        overflow:visible!important;
+        text-overflow:clip!important;
+        line-height:1.15!important;
+      }
+      .commandPanel .civUpgradeBadges{
+        transform:none!important;
+        transform-origin:right center!important;
+        gap:3px!important;
+        flex-wrap:nowrap!important;
+      }
+      .commandPanel .upgradeMini{
+        font-size:10px!important;
+        min-width:27px!important;
+        padding:3px 4px!important;
+      }
+      .commandPanel .giftCiv small{
+        display:block!important;
+        margin-top:2px!important;
+        color:#d8bc92!important;
+        font-size:10.5px!important;
+        line-height:1.22!important;
+        white-space:normal!important;
+      }
+    }
+    @media (max-height:760px) and (min-width:1001px){
+      .commandPanel .playerBlock{
+        min-height:148px!important;
+        max-height:185px!important;
+        padding:8px!important;
+      }
+      .commandPanel .playerTitle{font-size:13px!important;margin-bottom:6px!important}
+      .commandPanel .giftCiv{min-height:40px!important;font-size:11.3px!important;padding:6px 7px!important}
+      .commandPanel .giftCiv small{font-size:10px!important;line-height:1.18!important}
+      .commandPanel .upgradeMini{font-size:9.5px!important;min-width:25px!important;padding:2px 4px!important}
+    }
+
+    /* GÖRÜNÜRLÜK DÜZELTMESİ: harita yazılarını keskinleştir */
+    svg{will-change:auto!important;text-rendering:geometricPrecision!important;shape-rendering:geometricPrecision!important;-webkit-font-smoothing:antialiased!important;backface-visibility:hidden!important}
+    .playFrame{grid-template-columns:minmax(660px,1.18fr) minmax(270px,315px) minmax(335px,400px)!important}
+    .playFrame .mapCard{min-width:0}
+    .playFrame .mapViewport{isolation:isolate}
+    .marker text.civLabel{font-size:12.8px!important;stroke-width:2.2px!important;letter-spacing:.16px!important;font-weight:950!important;filter:none!important;paint-order:stroke fill!important}
+    .marker.neighbor text.civLabel{font-size:15px!important;stroke-width:2.9px!important;letter-spacing:.24px!important;filter:none!important}
+    .marker.active text.civLabel{font-size:18.6px!important;stroke-width:3.5px!important;letter-spacing:.32px!important;filter:none!important}
+    .marker .ownerBadge{font-size:10.4px!important;stroke-width:2px!important}
+    .marker.owner-p1 .ownerHalo,.marker.owner-p2 .ownerHalo{filter:none!important}
+    .marker:hover circle.core,.marker.active circle.core,.marker.neighbor circle.core{filter:none!important}
+    .routeLine.active,.territoryArea.active,.territoryArea.attackable{filter:none!important}
+    @media (max-width:1250px) and (min-width:1001px){.playFrame{grid-template-columns:minmax(570px,1.08fr) minmax(280px,320px) minmax(330px,390px)!important}}
+
+  
+    /* Oyuncu medeniyet listeleri: sade ve çakışmayan görünüm */
+    .giftCiv.compact{display:grid!important;gap:5px!important;min-height:auto!important;padding:7px 8px!important}
+    .giftCiv.compact small{display:none!important}
+    .giftCivTop{margin-bottom:0!important}
+    .giftCivName{font-weight:850!important;font-size:12.4px!important;line-height:1.1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:150px}
+    .civUpgradeBadges{display:flex!important;align-items:center!important;gap:3px!important;flex-wrap:nowrap!important}
+    .upgradeMini{display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:10px!important;line-height:1!important;padding:3px 4px!important;min-width:28px!important;border-radius:999px!important}
+    .giftCivStats{display:flex!important;align-items:center!important;gap:6px!important;flex-wrap:wrap!important}
+    .miniStat{display:inline-flex!important;align-items:center!important;gap:4px!important;padding:3px 6px!important;border-radius:999px!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,236,201,.10)!important;color:#ead4b1!important;font-size:10.7px!important;font-weight:800!important;line-height:1!important}
+    .miniStat b{font-size:11px!important;line-height:1!important}
+    .miniStat span{color:#fff4df!important}
+    @media (max-height:760px) and (min-width:1001px){
+      .giftCiv.compact{padding:6px 7px!important;gap:4px!important}
+      .giftCivName{font-size:11.6px!important;max-width:130px}
+      .miniStat{font-size:10px!important;padding:3px 5px!important}
+      .upgradeMini{min-width:26px!important;font-size:9.5px!important;padding:3px 4px!important}
+    }
+
+  
+    /* Sol üst aktif müzik etiketi */
+    .musicNow{display:inline-flex;align-items:center;gap:7px;margin-top:5px;padding:5px 10px;border-radius:999px;background:rgba(31,20,13,.62);border:1px solid rgba(243,208,144,.22);color:#ffe1a6;font-size:12px;font-weight:900;max-width:360px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 18px rgba(0,0,0,.16)}
+    .musicNow .musicDot{width:7px;height:7px;border-radius:999px;background:#f3d090;box-shadow:0 0 9px rgba(243,208,144,.8);flex:0 0 auto}
+    .musicNow.paused{color:#c8af90;border-color:rgba(243,208,144,.12);background:rgba(255,255,255,.04)}
+    .musicNow.paused .musicDot{background:#9f8665;box-shadow:none}
+    @media (max-width:1000px){.musicNow{max-width:260px;font-size:11px;padding:4px 8px}}
+
+
+    .nextTrackBtn{min-width:112px;background:linear-gradient(180deg,rgba(87,63,43,.92),rgba(47,29,18,.92));border-color:rgba(243,208,144,.28)}
+    .nextTrackBtn:hover{background:linear-gradient(180deg,rgba(121,87,55,.98),rgba(68,42,25,.98))}
+    @media (max-width:1000px){.nextTrackBtn{min-width:96px}}
+
+  
+    .historyBox{margin:11px 0 12px;padding:12px 13px;border-radius:15px;background:linear-gradient(180deg,rgba(243,208,144,.105),rgba(31,20,13,.42));border:1px solid rgba(243,208,144,.22);box-shadow:inset 0 0 0 1px rgba(255,245,220,.035)}
+    .historyBox strong{display:flex;align-items:center;gap:7px;color:#ffe0a6;font-size:14px;margin-bottom:6px;letter-spacing:.2px}
+    .historyBox p{margin:0;color:#ead0ad!important;font-size:13.2px!important;line-height:1.5!important}
+    .historyBox .historyHint{display:block;margin-top:7px;color:#caa982;font-size:11.5px;line-height:1.35}
+
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" preload="auto"></audio>
+  <div class="wrap">
+    <section class="box topGameHeader">
+      <div class="topTitleBlock">
+        <h1>Medeniyetler Ekonomisi</h1>
+        <div class="musicNow paused" id="currentMusicDisplay"><span class="musicDot"></span><span>🎵 Müzik: Başlatılmadı</span></div>
+        <p>2 oyunculu strateji prototipi. Harita, envanter, geliştirme ve saldırı seçenekleri aynı ana kadrajda toplandı.</p>
+      </div>
+      <div class="utilityDock" id="utilityDock" aria-label="Yardımcı paneller">
+        <button class="utilityBtn primary" type="button" data-drawer="guideDrawer">📖 Oyun Kılavuzu</button>
+        <button class="utilityBtn napoleonBtn" type="button" data-drawer="napoleonDrawer">🎖️ Napolyon'un Fikri</button>
+        <button class="utilityBtn" type="button" data-drawer="mpInfoDrawer">🏛️ Medeniyet Puanı</button>
+        <button class="utilityBtn" type="button" data-drawer="civInfoDrawer">ℹ️ Medeniyet Bilgisi</button>
+        <button class="utilityBtn soundBtn needsTap" id="soundToggleBtn" type="button" title="Arka plan müziği ve oyun sesleri">🔈 Sesi Başlat</button>
+        <button class="utilityBtn nextTrackBtn" id="nextTrackBtn" type="button" title="Yeni rastgele müziğe geç">⏭️ Şarkı Atla</button>
+        <button class="utilityBtn" type="button" data-drawer="logDrawer">📜 Oyun Geçmişi</button>
+        <button class="utilityBtn" type="button" data-drawer="resourceDrawer">🌾 Kaynak Rehberi</button>
+        <button class="utilityBtn" type="button" data-drawer="legendDrawer">🧭 Lejant</button>
+      </div>
+    </section>
+
+    <section class="playFrame" aria-label="Ana oyun kadrajı">
+      <div class="box mapCard">
+        <div class="mapHeader">
+          <div>
+            <strong style="font-size:20px">Dünya Medeniyet Haritası</strong>
+            <div class="sub">Kıta sınırları iyileştirilmiş, medeniyet yerleşimleri daha gerçekçi konumlandırılmıştır.</div>
+          </div>
+          <div class="sub">Not: Sahip olunan başlangıç medeniyetleri oyuncu rengiyle işaretlenir; üstüne gelince komşu yazıları da belirginleşir.</div>
+        </div>
+        <div class="mapWrap" id="mapWrap">
+          <div class="tooltip" id="tooltip"></div>
+          <div class="zoomControls" aria-label="Yakınlaştırma kontrolleri">
+            <button class="zoomBtn" id="zoomInBtn" type="button" aria-label="Yakınlaştır">+</button>
+            <button class="zoomBtn" id="zoomOutBtn" type="button" aria-label="Uzaklaştır">−</button>
+            <button class="zoomBtn" id="zoomResetBtn" type="button" aria-label="Sıfırla">⌂</button>
+          </div>
+          <div class="zoomHint">Fare tekerleğiyle zoom yap, sürükleyerek gez. P1 mavi, P2 turuncu; hover komşuları da vurgular.</div>
+          <div class="mapViewport" id="mapViewport">
+          <svg viewBox="0 0 1400 760" aria-label="Medeniyetler haritası" id="atlasSvg">
+            <defs>
+              <linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6d4e39"/>
+                <stop offset="100%" stop-color="#2b1a11"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="1400" height="760" rx="18" fill="url(#ocean)"></rect>
+            <g class="grid" id="grid"></g>
+            <g id="continents"></g>
+            <g id="territories"></g>
+            <g id="routes"></g>
+            <g id="markers"></g>
+          </svg>
+          </div>
+        </div>
+      </div>
+
+      <aside class="box gameBox commandPanel" id="gameBox">
+        <h2>2 Oyunculu Tur Sistemi</h2>
+        <div class="turnBar" id="turnBar"></div>
+        <div class="playerGrid">
+          <div class="playerBlock">
+            <div class="playerTitle" id="player1Title"><span class="ownerDot p1"></span> Oyuncu 1 Medeniyetleri</div>
+            <div class="giftList" id="player1GiftList"></div>
+          </div>
+          <div class="playerBlock">
+            <div class="playerTitle" id="player2Title"><span class="ownerDot p2"></span> Oyuncu 2 Medeniyetleri</div>
+            <div class="giftList" id="player2GiftList"></div>
+          </div>
+        </div>
+        <div class="inventoryGrid" id="inventoryGrid"></div>
+        <div class="turnControls">
+          <button class="endTurnBtn" id="endTurnBtn" type="button">Turu Bitir + Gelir Topla</button>
+          <button class="startBtn" id="startGameBtn" type="button">Yeni Oyun / İsim</button>
+        </div>
+        <div class="startRule" id="startRuleText">Başlangıç havuzu: güç çarpanı 1.25 ve altındaki medeniyetler. Geliştirme ve saldırı için aktif oyuncunun kendi medeniyetine tıkla; komutlar sağdaki özel panelde görünür.</div>
+      </aside>
+
+      <aside class="box tacticalPanel" id="tacticalPanel" aria-label="Savaş ve geliştirme paneli">
+        <div class="tacticalHead">
+          <strong>⚔️ Savaş ve Geliştirme</strong>
+          <span>Seçili medeniyetin geliştirmeleri ve saldırı hedefleri</span>
+        </div>
+        <div class="actionPanel" id="actionPanel">
+          <div class="emptyAction">Haritadan bir medeniyet seç. Aktif oyuncuya ait medeniyetlerde geliştirme ve komşu saldırıları burada görünür.</div>
+        </div>
+      </aside>
+    </section>
+
+
+    <div class="playerSetupOverlay" id="playerSetupOverlay" role="dialog" aria-modal="true" aria-labelledby="playerSetupTitle">
+      <div class="playerSetupCard">
+        <h2 id="playerSetupTitle">Oyuncuları Hazırla</h2>
+        <p>Oyuna başlamadan önce iki komutanın adını gir. Başlangıç medeniyetleri ve eşit envanter bu adlarla dağıtılacak.</p>
+        <div class="nameInputGrid">
+          <div class="nameField">
+            <label for="player1NameInput"><span class="ownerDot p1"></span> Birinci oyuncu</label>
+            <input id="player1NameInput" type="text" maxlength="18" value="Oyuncu 1" autocomplete="off" />
+          </div>
+          <div class="nameField">
+            <label for="player2NameInput"><span class="ownerDot p2"></span> İkinci oyuncu</label>
+            <input id="player2NameInput" type="text" maxlength="18" value="Oyuncu 2" autocomplete="off" />
+          </div>
+        </div>
+        <button class="beginGameBtn" id="beginGameBtn" type="button">Oyunu Başlat</button>
+        <p class="setupTip">İsimler oyun içindeki sıra, envanter, Napolyon'un Fikri ve savaş günlüklerinde kullanılacak.</p>
+      </div>
+    </div>
+
+    <aside class="infoDrawer" id="civInfoDrawer" aria-hidden="true">
+      <div class="drawerHead">
+        <div>
+          <h2>ℹ️ Medeniyet Bilgisi</h2>
+          <p>Seçilen medeniyetin özeti, kaynakları ve bölge bilgisi. Ana kadrajı oyun komutlarına ayırmak için bu bölüm açılır kutuya taşındı.</p>
+        </div>
+        <button class="drawerClose" type="button" aria-label="Paneli kapat">×</button>
+      </div>
+        <div class="infoCard" id="infoCard">
+          <h3 class="infoTitle">Bir medeniyet seç</h3>
+          <div class="meta"><span>Hover / dokun</span><span>Keskin sınırlar</span><span>Kaynak kartları</span></div>
+          <p>Başlamak için haritadaki bir medeniyet işaretçisine gel. Normalde kısa adlar görünür; seçilen medeniyetin tam adı harita üzerinde büyüyüp belirginleşir.</p>
+          <div class="resources">
+            <div class="res"><div class="resIcon">🧭</div><div class="resText"><strong>Kaynak kartları</strong><span>Seçim yapılınca burada görünür.</span></div></div>
+            <div class="res"><div class="resIcon">📜</div><div class="resText"><strong>Kısa özet</strong><span>Medeniyetin genel açıklaması burada yer alır.</span></div></div>
+            <div class="res"><div class="resIcon">🌍</div><div class="resText"><strong>Bölge ve dönem</strong><span>Haritadaki konum ve çağ bilgisi gösterilir.</span></div></div>
+          </div>
+        </div>
+      </aside>
+
+    <div class="drawerBackdrop" id="drawerBackdrop" hidden></div>
+
+    <aside class="infoDrawer" id="guideDrawer" aria-hidden="true">
+      <div class="drawerHead">
+        <div>
+          <h2>📖 Oyun Kılavuzu</h2>
+          <p>Temel amaç: kaynaklarını akıllı kullan, medeniyetlerini geliştir, komşu şehirleri ele geçir ve haritadaki hakimiyetini büyüt.</p>
+        </div>
+        <button class="drawerClose" type="button" aria-label="Paneli kapat">×</button>
+      </div>
+      <div class="guideGrid">
+        <div class="guideCard"><strong>1. Başlangıç</strong><span>Oyun başında iki oyuncuya da üçer medeniyet ve eşit envanter verilir. Mavi P1, turuncu P2 rengidir.</span></div>
+        <div class="guideCard"><strong>2. Tur Geliri</strong><span>Aktif oyuncu turunu bitirdiğinde sahip olduğu medeniyetlerin kaynak katkısını envanterine ekler.</span></div>
+        <div class="guideCard"><strong>3. Medeniyet Seçimi</strong><span>Haritada bir medeniyete tıkla. Seçilen medeniyetin sahibi, saldırı/savunma gücü ve geliştirme seviyeleri ana aksiyon panelinde görünür.</span></div>
+        <div class="guideCard"><strong>4. Geliştirmeler</strong><span>Saldırı geliştirmesi fetih şansını artırır. Medeniyet geliştirmesi kendi gelirini yükseltir. Kervansaray komşulardan yüzdelik kaynak bonusu sağlar.</span></div>
+        <div class="guideCard"><strong>5. Saldırı</strong><span>Aktif oyuncu, kendi medeniyetinden sahip olmadığı komşu medeniyetlere saldırabilir. Her tur bir saldırı hakkı vardır.</span></div>
+        <div class="guideCard"><strong>6. Başarı ve Risk</strong><span>Saldırı başarı şansı artık daha düşüktür; eşit güçte bir saldırı çoğunlukla risklidir. Başarılı olursa şehir ele geçirilir ve +8 MP gelir; başarısız olursa -4 MP ve kaynak kaybı olur.</span></div>
+        <div class="guideCard"><strong>7. Harita İpuçları</strong><span>Bir medeniyetin üstüne gelince komşuları belirginleşir. Kendi medeniyetine tıklayınca saldırılabilir hedefler daha parlak görünür.</span></div>
+        <div class="guideCard"><strong>8. Kazanma</strong><span>Medeniyet Puanı tur tur birikmez; sahip olunan medeniyetlerin anlık toplam gücüdür. 180 Medeniyet Puanına ulaşan veya 9 medeniyeti kontrol eden oyuncu kazanır.</span></div>
+      </div>
+    </aside>
+
+    <aside class="infoDrawer wideDrawer" id="mpInfoDrawer" aria-hidden="true">
+      <div class="drawerHead">
+        <div>
+          <h2>🏛️ Medeniyet Puanı Bilgisi</h2>
+          <p>Medeniyet Puanı, oyuncunun oyundaki genel üstünlüğünü gösteren ana zafer ölçüsüdür. Tur tur otomatik birikmez; mevcut sahiplik, gelir, savaş gücü ve fetih geçmişine göre sürekli yeniden hesaplanır.</p>
+        </div>
+        <button class="drawerClose" type="button" aria-label="Paneli kapat">×</button>
+      </div>
+      <div class="guideGrid">
+        <div class="guideCard"><strong>1. Medeniyet Puanı nedir?</strong><span>Oyuncunun kontrol ettiği medeniyetlerin, ekonomisinin, askerî gücünün ve fetih performansının toplam değeridir. Haritada güçlenen oyuncu bu puanda öne çıkar.</span></div>
+        <div class="guideCard"><strong>2. Ana formül</strong><span>MP = Çekirdek medeniyet değeri + floor(toplam gelir / 4) + floor(toplam saldırı ve savunma gücü / 4) + fetih sonucu puanı.</span></div>
+        <div class="guideCard"><strong>3. Çekirdek medeniyet değeri</strong><span>Sahip olunan her medeniyet, kendi tarihî güç çarpanına göre temel değer verir. Medeniyet Geliştirmesi bu değeri artırır: seviye 1 +2, seviye 2 +5, seviye 3 +9.</span></div>
+        <div class="guideCard"><strong>4. Gelir katkısı</strong><span>Her medeniyet için ayrı ayrı hesap yapılmaz. Oyuncunun toplam tur geliri toplanır ve 4'e bölünür. Örneğin toplam gelir 52 ise gelir katkısı floor(52/4)=13 MP olur.</span></div>
+        <div class="guideCard"><strong>5. Savaş gücü katkısı</strong><span>Oyuncunun elindeki tüm medeniyetlerin saldırı ve savunma puanları toplanır, sonra 4'e bölünür. Saldırı geliştirmesi saldırıyı, medeniyet geliştirmesi savunmayı güçlendirir.</span></div>
+        <div class="guideCard"><strong>6. Fetih sonucu puanı</strong><span>Başarılı fetih +8 MP verir. Başarısız saldırı -4 MP verir. Bu değer oyuncunun savaş geçmişini temsil eder ve toplam MP hesabına eklenir.</span></div>
+        <div class="guideCard"><strong>7. Puanı en hızlı ne artırır?</strong><span>Yeni medeniyet almak, medeniyet geliştirmesi yapmak, toplam geliri büyütmek ve saldırı/savunma gücünü artırmak. Sadece savaşmak yeterli değildir; ekonomi ve gelişim de gerekir.</span></div>
+        <div class="guideCard"><strong>8. Oyun nasıl kazanılır?</strong><span>İki zafer yolu vardır: 180 Medeniyet Puanına ulaşmak veya 9 medeniyeti kontrol etmek. Bu yüzden oyuncu ya güçlü ve gelişmiş bir imparatorluk kurar ya da haritada genişleyerek hakimiyet kurar.</span></div>
+        <div class="guideCard"><strong>9. Saldırı riskleri</strong><span>Saldırı kazanma olasılıkları düşürüldü. Artık güçlü bir hedefe hazırlıksız saldırmak daha tehlikeli; başarısızlık hem kaynak kaybettirir hem de -4 MP cezası verir.</span></div>
+      </div>
+    </aside>
+
+    <aside class="infoDrawer" id="napoleonDrawer" aria-hidden="true">
+      <div class="drawerHead">
+        <div>
+          <h2>🎖️ Napolyon'un Fikri</h2>
+          <p>Oyun motorunun mevcut tabloya göre tahmini kazanma yüzdeleri.</p>
+        </div>
+        <button class="drawerClose" type="button" aria-label="Paneli kapat">×</button>
+      </div>
+      <div class="napoleonPanel" id="napoleonPanel">
+        <div class="napoleonGrid" id="napoleonPercentGrid">
+          <div class="napoleonCard p1" style="--chance:50%"><span>Oyuncu 1</span><strong>%50</strong></div>
+          <div class="napoleonCard p2" style="--chance:50%"><span>Oyuncu 2</span><strong>%50</strong></div>
+        </div>
+        <div class="napoleonMiniNote">Yüzdeler anlık medeniyet puanı, şehir hakimiyeti, gelir, envanter, saldırı/savunma ve genişleme ihtimalinden hesaplanır.</div>
+      </div>
+    </aside>
+
+    <aside class="infoDrawer" id="logDrawer" aria-hidden="true">
+      <div class="drawerHead">
+        <div>
+          <h2>📜 Oyun Geçmişi</h2>
+          <p>Tur gelirleri, geliştirmeler ve savaş sonuçları burada tutulur.</p>
+        </div>
+        <button class="drawerClose" type="button" aria-label="Paneli kapat">×</button>
+      </div>
+      <div class="gameLog drawerLog" id="gameLog"></div>
+    </aside>
+
+    <aside class="infoDrawer wideDrawer" id="resourceDrawer" aria-hidden="true">
+      <div class="drawerHead">
+        <div>
+          <h2>🌾 4 Ana Ticari Geçim Başlığı</h2>
+          <p>Kaynakları dört ana ekonomik başlık altında topladım. Tek bir başlığa çok bağlı kaynaklar o başlığa yüksek puan verir; birden fazla başlığa bağlı olanlar puanını bölüştürür.</p>
+        </div>
+        <button class="drawerClose" type="button" aria-label="Paneli kapat">×</button>
+      </div>
+      <section class="economyPanel drawerEconomy" id="economyReference">
+        <div class="economyIntro" id="economyIntro"></div>
+        <div class="categoryGrid" id="resourceReference"></div>
+      </section>
+    </aside>
+
+    <aside class="infoDrawer" id="legendDrawer" aria-hidden="true">
+      <div class="drawerHead">
+        <div>
+          <h2>🧭 Lejant</h2>
+          <p>Haritadaki kültür ve sahiplik renklerini hızlıca kontrol et.</p>
+        </div>
+        <button class="drawerClose" type="button" aria-label="Paneli kapat">×</button>
+      </div>
+      <div class="legend drawerLegend">
+        <div class="legendItem"><span class="swatch" style="background:#75c1ff"></span> Oyuncu 1 sahipliği</div>
+        <div class="legendItem"><span class="swatch" style="background:#ff9877"></span> Oyuncu 2 sahipliği</div>
+        <div class="legendItem"><span class="swatch" style="background:#b66d45"></span> Akdeniz / Avrupa uygarlıkları</div>
+        <div class="legendItem"><span class="swatch" style="background:#8d7f39"></span> Afrika ve Avustralya uygarlıkları</div>
+        <div class="legendItem"><span class="swatch" style="background:#59847e"></span> Orta Doğu / Orta Asya</div>
+        <div class="legendItem"><span class="swatch" style="background:#8a5c9b"></span> Güney / Doğu Asya</div>
+        <div class="legendItem"><span class="swatch" style="background:#b9853c"></span> Amerika kıtası</div>
+        <div class="legendItem"><span class="swatch" style="background:#6b72a6"></span> Kuzey denizci kültürleri</div>
+      </div>
+    </aside>
+
+    <footer>Harita ve komuta paneli aynı kadrajda; diğer bilgiler sağ üstteki kutucuklardan açılır.</footer>
+  </div>
+
+  <script>
+    const W = 1400, H = 760;
+    const toXY = (lon, lat) => [((lon + 180) / 360) * W, ((90 - lat) / 180) * H];
+    const polyToString = (points) => points.map(([lon, lat]) => toXY(lon, lat).map(n => n.toFixed(1)).join(',')).join(' ');
+
+    function displayXY(civ){
+      const [x,y] = toXY(civ.lon, civ.lat);
+      const offset = markerOffsets[civ.name] || [0,0];
+      return [x + offset[0], y + offset[1]];
+    }
+
+    const continentsData = [
+      {name:'North America', points:[[-168,72],[-150,70],[-140,62],[-132,55],[-126,50],[-124,42],[-118,34],[-113,29],[-108,25],[-99,19],[-90,18],[-83,24],[-81,30],[-77,35],[-72,42],[-66,46],[-60,52],[-62,58],[-74,72],[-100,78],[-135,75],[-160,73]]},
+      {name:'South America', points:[[-81,12],[-74,8],[-71,2],[-73,-8],[-78,-18],[-76,-30],[-74,-40],[-71,-51],[-65,-55],[-58,-53],[-52,-34],[-49,-18],[-47,-4],[-52,3],[-60,8],[-70,12]]},
+      {name:'Greenland', points:[[-52,83],[-38,82],[-24,76],[-28,64],[-42,59],[-56,66],[-60,76]]},
+      {name:'Africa', points:[[-17,37],[-7,35],[8,37],[20,33],[31,31],[36,31],[43,12],[51,11],[49,2],[43,-12],[40,-22],[32,-34],[21,-35],[12,-30],[1,-23],[-6,-12],[-12,2],[-16,14],[-17,26]]},
+      {name:'Eurasia', points:[[-10,36],[-10,57],[-6,63],[2,66],[18,71],[40,72],[63,74],[87,74],[110,72],[125,65],[140,58],[150,54],[160,60],[172,66],[178,63],[176,52],[165,48],[150,44],[138,38],[128,34],[121,25],[118,18],[111,9],[103,2],[99,9],[95,17],[90,22],[84,23],[79,8],[75,22],[67,25],[60,28],[54,31],[47,30],[41,16],[34,18],[28,30],[21,36],[15,45],[7,46],[-2,44],[-8,40]]},
+      {name:'Australia', points:[[112,-11],[129,-10],[144,-16],[153,-29],[150,-39],[141,-43],[128,-39],[118,-31],[113,-23]]},
+      {name:'Japan', points:[[130,31],[134,33],[138,36],[141,40],[143,43],[141,45],[138,43],[134,39],[131,35]]},
+      {name:'United Kingdom', points:[[-8,50],[-4,50],[0,53],[-2,58],[-6,57],[-8,54]]},
+      {name:'Madagascar', points:[[48,-13],[51,-17],[50,-24],[47,-25],[45,-18]]}
+    ];
+
+    const icons = {
+      'Tahıl':'🌾','Papirüs':'📜','Altın':'🪙','Arpa':'🌾','Yünlü tekstil':'🧶','Hurma':'🌴','Demir':'⛓️','At':'🐎','Mor boya':'🟣','Sedir ağacı':'🌲','Cam':'🫙','Gümüş':'🥈','Zeytinyağı':'🫒','Şarap':'🍷','Seramik':'🏺','Metal ticareti':'⚒️','Tuz':'🧂','Yeşim':'💚','Kola fıstığı':'🥜','Fildişi':'🐘','İpek':'🧵','Baharat geçişi':'🧭','Pamuk':'☁️','Boncuk işi':'📿','Baharat':'🧄','Çay':'🍃','Porselen':'🍽️','Kürk':'🦊','İpek yolu vergileri':'💰','Pirinç':'🍚','Kereste':'🪵','Kılıç çeliği':'🗡️','Balık':'🐟','Kakao':'🍫','Mısır':'🌽','Obsidyen':'🪨','Patates':'🥔','Lama yünü':'🦙','Sığır':'🐄','Tütsü':'🔥','Midye kabuğu':'🐚','Okra':'🌱','Boya taşı':'🎨'
+    };
+
+
+
+    const economyCategories = [
+      {key:'tarim', name:'Tarım / Hayvancılık / Gıda', icon:'🌾', short:'Beslenme, nüfus büyümesi, kırsal üretim ve hayvan gücü.'},
+      {key:'hammadde', name:'Maden / Hammadde / Doğal Kaynak', icon:'⛏️', short:'Altın, demir, taş, kereste, tuz ve çıkarılan değerli kaynaklar.'},
+      {key:'zanaat', name:'Zanaat / Lüks / İşlenmiş Mal', icon:'🏺', short:'Tekstil, cam, porselen, boya, seramik ve prestij ürünleri.'},
+      {key:'ticaret', name:'Ticaret Yolu / Strateji / Lojistik', icon:'🛳️', short:'Deniz-kara yolları, geçiş vergileri, askeri hareketlilik ve pazar ağı.'}
+    ];
+    const economyByKey = Object.fromEntries(economyCategories.map(c => [c.key, c]));
+    const economyPalette = {
+      tarim:{fill:'#6f8a46', stroke:'#d8e6a7', name:'Tarım / Hayvancılık / Gıda'},
+      hammadde:{fill:'#b48939', stroke:'#f2d592', name:'Maden / Hammadde / Doğal Kaynak'},
+      zanaat:{fill:'#8f5ca8', stroke:'#ebcdf7', name:'Zanaat / Lüks / İşlenmiş Mal'},
+      ticaret:{fill:'#4b7f87', stroke:'#bfe8ef', name:'Ticaret Yolu / Strateji / Lojistik'}
+    };
+
+    const resourceScores = {
+      'Altın':{hammadde:5}, 'Arpa':{tarim:5}, 'At':{tarim:2,ticaret:3},
+      'Baharat':{tarim:3,zanaat:1,ticaret:1}, 'Baharat geçişi':{ticaret:5},
+      'Balık':{tarim:5}, 'Boncuk işi':{zanaat:5}, 'Boya taşı':{hammadde:3,zanaat:2},
+      'Cam':{zanaat:5}, 'Demir':{hammadde:4,zanaat:1}, 'Fildişi':{hammadde:3,zanaat:2},
+      'Gümüş':{hammadde:5}, 'Hurma':{tarim:5}, 'Kakao':{tarim:3,zanaat:1,ticaret:1},
+      'Kereste':{hammadde:4,ticaret:1}, 'Kola fıstığı':{tarim:4,ticaret:1},
+      'Kürk':{hammadde:3,zanaat:1,ticaret:1}, 'Kılıç çeliği':{hammadde:2,zanaat:3},
+      'Lama yünü':{tarim:2,zanaat:3}, 'Metal ticareti':{hammadde:2,ticaret:3},
+      'Midye kabuğu':{hammadde:2,zanaat:1,ticaret:2}, 'Mor boya':{zanaat:4,ticaret:1},
+      'Mısır':{tarim:5}, 'Obsidyen':{hammadde:4,zanaat:1}, 'Okra':{tarim:5},
+      'Pamuk':{tarim:2,zanaat:3}, 'Papirüs':{hammadde:2,zanaat:3},
+      'Patates':{tarim:5}, 'Pirinç':{tarim:5}, 'Porselen':{zanaat:5},
+      'Sedir ağacı':{hammadde:4,ticaret:1}, 'Seramik':{zanaat:5}, 'Sığır':{tarim:5},
+      'Tahıl':{tarim:5}, 'Tuz':{hammadde:4,ticaret:1}, 'Tütsü':{hammadde:2,zanaat:2,ticaret:1},
+      'Yeşim':{hammadde:3,zanaat:2}, 'Yünlü tekstil':{tarim:1,zanaat:4},
+      'Zeytinyağı':{tarim:4,ticaret:1}, 'Çay':{tarim:4,ticaret:1},
+      'İpek':{zanaat:4,ticaret:1}, 'İpek yolu vergileri':{ticaret:5}, 'Şarap':{tarim:3,zanaat:1,ticaret:1}
+    };
+
+    const civStrength = {
+      'Maya':1.15, 'Aztek':1.35, 'İnka':1.35, 'Kartaca':1.25, 'Roma':1.60,
+      'Antik Yunan':1.25, 'Norse / Viking':1.15, 'Antik Mısır':1.45, 'Nubia / Kuş':1.10,
+      'Aksum':1.15, 'Mali İmparatorluğu':1.30, 'Büyük Zimbabve':1.10, 'Hitit':1.20,
+      'Fenike':1.25, 'Mezopotamya':1.35, 'Pers İmparatorluğu':1.45, 'Osmanlı':1.66,
+      'İndus Vadisi':1.25, 'Maurya':1.35, 'Han Çin’i':1.50, 'Tang Çin’i':1.50,
+      'Moğol İmparatorluğu':1.50, 'Khmer':1.20, 'Yamato Japonya':1.15,
+      'Aborjin Ticaret Ağları':1.00
+    };
+
+    const civAreas = {
+      'Maya':[[-92,24],[-86,24],[-84,21],[-85,17],[-90,15],[-93,18]],
+      'Aztek':[[-108,24],[-101,25],[-96,22],[-95,18],[-98,15],[-104,16],[-108,19]],
+      'İnka':[[-81,2],[-77,-6],[-75,-13],[-74,-20],[-72,-28],[-69,-37],[-74,-40],[-78,-30],[-80,-18],[-81,-8]],
+      'Kartaca':[[-8,40],[3,42],[12,40],[18,37],[16,33],[10,31],[0,32],[-6,35]],
+      'Roma':[[-9,53],[2,55],[16,54],[27,51],[37,46],[41,39],[36,33],[28,31],[18,30],[8,32],[-1,37],[-7,43]],
+      'Antik Yunan':[[18,42],[23,43],[28,41],[31,38],[28,35],[24,34],[20,36],[18,39]],
+      'Norse / Viking':[[-8,59],[2,63],[12,68],[22,69],[31,65],[28,59],[18,57],[8,56],[0,57]],
+      'Antik Mısır':[[24,32],[31,32],[35,31],[35,24],[33,20],[31,16],[29,19],[27,24],[25,28]],
+      'Nubia / Kuş':[[28,23],[33,23],[36,20],[36,14],[34,9],[31,9],[29,13],[28,18]],
+      'Aksum':[[36,18],[41,18],[44,15],[44,11],[42,9],[38,10],[36,13]],
+      'Mali İmparatorluğu':[[-18,25],[-8,25],[1,23],[7,19],[5,14],[1,10],[-6,10],[-12,13],[-17,18]],
+      'Büyük Zimbabve':[[25,-16],[31,-16],[35,-19],[35,-23],[32,-25],[28,-24],[25,-21]],
+      'Hitit':[[28,42],[35,43],[41,41],[43,37],[39,35],[32,35],[28,38]],
+      'Fenike':[[33,36],[36.5,36],[38,34],[37,32],[34,32],[33,34]],
+      'Mezopotamya':[[38,38],[45,38],[49,35],[49,30],[45,29],[40,30],[38,34]],
+      'Pers İmparatorluğu':[[20,41],[34,42],[48,43],[60,40],[68,36],[73,31],[70,26],[62,24],[54,26],[46,28],[38,31],[28,34],[22,37]],
+      'Osmanlı':[[-9,48],[4,49],[16,48],[27,48],[39,46],[48,43],[55,38],[56,31],[49,24],[42,19],[34,18],[27,21],[20,24],[12,29],[4,35],[-4,41]],
+      'İndus Vadisi':[[62,31],[68,33],[73,31],[75,27],[73,23],[68,22],[64,24],[62,28]],
+      'Maurya':[[68,31],[78,32],[87,29],[91,25],[88,20],[82,18],[74,18],[69,22]],
+      'Han Çin’i':[[95,43],[105,45],[116,43],[123,39],[124,33],[120,27],[110,23],[101,24],[95,30]],
+      'Tang Çin’i':[[92,42],[103,44],[116,43],[123,38],[124,30],[118,24],[108,22],[99,24],[93,29]],
+      'Moğol İmparatorluğu':[[23,55],[42,57],[64,58],[86,57],[107,56],[123,53],[133,49],[128,42],[110,40],[91,39],[72,40],[52,42],[35,46],[25,50]],
+      'Khmer':[[99,16],[104,17],[108,15],[108,11],[105,9],[101,10],[99,13]],
+      'Yamato Japonya':[[130,38],[134,40],[139,39],[142,36],[141,33],[137,31],[133,32],[130,35]],
+      'Aborjin Ticaret Ağları':[[114,-16],[126,-14],[139,-16],[149,-24],[149,-34],[140,-40],[128,-39],[119,-34],[114,-25]]
+    };
+
+    const movementRoutes = [
+      {a:'Aztek', b:'Maya', type:'land'}, {a:'Maya', b:'İnka', type:'land'},
+      {a:'Norse / Viking', b:'Roma', type:'land'}, {a:'Roma', b:'Kartaca', type:'land'}, {a:'Roma', b:'Antik Yunan', type:'land'}, {a:'Roma', b:'Osmanlı', type:'land'},
+      {a:'Kartaca', b:'Antik Mısır', type:'land'}, {a:'Kartaca', b:'Mali İmparatorluğu', type:'land'},
+      {a:'Antik Mısır', b:'Fenike', type:'land'}, {a:'Antik Mısır', b:'Nubia / Kuş', type:'land'}, {a:'Nubia / Kuş', b:'Aksum', type:'land'}, {a:'Aksum', b:'Büyük Zimbabve', type:'land'},
+      {a:'Antik Yunan', b:'Hitit', type:'land'}, {a:'Hitit', b:'Fenike', type:'land'}, {a:'Hitit', b:'Mezopotamya', type:'land'}, {a:'Fenike', b:'Mezopotamya', type:'land'},
+      {a:'Mezopotamya', b:'Pers İmparatorluğu', type:'land'}, {a:'Osmanlı', b:'Hitit', type:'land'}, {a:'Osmanlı', b:'Pers İmparatorluğu', type:'land'}, {a:'Osmanlı', b:'Antik Mısır', type:'land'},
+      {a:'Pers İmparatorluğu', b:'İndus Vadisi', type:'land'}, {a:'Pers İmparatorluğu', b:'Moğol İmparatorluğu', type:'land'}, {a:'İndus Vadisi', b:'Maurya', type:'land'}, {a:'Maurya', b:'Khmer', type:'land'},
+      {a:'Khmer', b:'Tang Çin’i', type:'land'}, {a:'Han Çin’i', b:'Tang Çin’i', type:'land'}, {a:'Han Çin’i', b:'Moğol İmparatorluğu', type:'land'}, {a:'Tang Çin’i', b:'Moğol İmparatorluğu', type:'land'},
+      {a:'Tang Çin’i', b:'Yamato Japonya', type:'ocean'}, {a:'Khmer', b:'Aborjin Ticaret Ağları', type:'ocean'}, {a:'Norse / Viking', b:'Maya', type:'ocean'},
+      {a:'Aztek', b:'Yamato Japonya', type:'ocean'}, {a:'Büyük Zimbabve', b:'Mali İmparatorluğu', type:'land'}
+    ];
+
+    const shortNames = {
+      'Antik Yunan':'Yunan', 'Norse / Viking':'Viking', 'Antik Mısır':'Mısır', 'Nubia / Kuş':'Nubia', 'Mali İmparatorluğu':'Mali',
+      'Büyük Zimbabve':'Zimbabve', 'Mezopotamya':'Mezopot.', 'Pers İmparatorluğu':'Pers', 'İndus Vadisi':'İndus', 'Han Çin’i':'Han', 'Tang Çin’i':'Tang',
+      'Moğol İmparatorluğu':'Moğol', 'Yamato Japonya':'Yamato', 'Aborjin Ticaret Ağları':'Aborjin'
+    };
+
+    const labelOffsets = {
+      'Kartaca':[-54,-10], 'Roma':[12,-20], 'Antik Yunan':[18,10], 'Osmanlı':[18,24], 'Hitit':[-22,-22], 'Fenike':[16,24], 'Mezopotamya':[18,-6],
+      'Antik Mısır':[-16,30], 'Nubia / Kuş':[18,28], 'Aksum':[28,14], 'Mali İmparatorluğu':[12,-18], 'Büyük Zimbabve':[12,24],
+      'İndus Vadisi':[-18,-12], 'Maurya':[14,22], 'Han Çin’i':[14,28], 'Tang Çin’i':[14,-24], 'Moğol İmparatorluğu':[14,-22], 'Khmer':[12,24], 'Yamato Japonya':[14,-16]
+    };
+
+
+    const markerOffsets = {
+      'Roma':[-14,-10],
+      'Antik Yunan':[12,8],
+      'Kartaca':[-18,6],
+      'Osmanlı':[12,12],
+      'Hitit':[22,-10],
+      'Fenike':[28,6],
+      'Mezopotamya':[12,-4],
+      'Antik Mısır':[-18,8],
+      'Nubia / Kuş':[-6,20],
+      'Aksum':[12,18],
+      'İndus Vadisi':[-12,-6],
+      'Maurya':[12,10],
+      'Han Çin’i':[14,6],
+      'Tang Çin’i':[-14,-8],
+      'Khmer':[8,12],
+      'Yamato Japonya':[10,-4],
+      'Maya':[0,-6],
+      'Aztek':[-10,4]
+    };
+
+    const civs = [
+      { name:'Maya', lon:-89, lat:20, color:'#b9853c', stroke:'#f0cc8e', era:'MÖ 2000 – 1697', region:'Yucatán / Orta Amerika', resources:['Kakao','Yeşim','Tuz'], blurb:'Şehir devletleri, astronomi ve bölgesel ticaret ağlarıyla öne çıkan Mezoamerika uygarlığı.', box:[-93,17,-86,22], label:[10,-12] },
+      { name:'Aztek', lon:-99, lat:19, color:'#b9853c', stroke:'#f0cc8e', era:'1325 – 1521', region:'Meksika Vadisi', resources:['Kakao','Mısır','Obsidyen'], blurb:'Haraç düzeni, büyük pazarları ve Tenochtitlan başkentiyle yükselen güç.', box:[-103,17,-97,21], label:[-65,-10] },
+      { name:'İnka', lon:-72, lat:-13, color:'#b9853c', stroke:'#f0cc8e', era:'1438 – 1533', region:'And Dağları', resources:['Patates','Gümüş','Lama yünü'], blurb:'Dağ yolları ve yeniden dağıtım sistemiyle geniş And coğrafyasını yöneten uygarlık.', box:[-78,-19,-69,-6], label:[10,-10] },
+      { name:'Kartaca', lon:10, lat:37, color:'#b66d45', stroke:'#ffd8a4', era:'MÖ 814 – MÖ 146', region:'Tunus / Batı Akdeniz', resources:['Mor boya','Metal ticareti','Zeytinyağı'], blurb:'Batı Akdeniz’in deniz ticareti merkezi, Fenike kökenli güçlü bir şehir devleti.', box:[6,34,12,39], label:[-78,22] },
+      { name:'Roma', lon:12.5, lat:42, color:'#b66d45', stroke:'#ffd8a4', era:'MÖ 27 – MS 476', region:'İtalya / Akdeniz', resources:['Tahıl','Şarap','Zeytinyağı'], blurb:'Akdeniz’i dev bir ekonomik ağ hâline getiren yollar, limanlar ve hukuk gücü.', box:[6,38,18,46], label:[12,-14] },
+      { name:'Antik Yunan', lon:23, lat:38, color:'#b66d45', stroke:'#ffd8a4', era:'MÖ 800 – MÖ 146', region:'Yunanistan / Ege', resources:['Zeytinyağı','Şarap','Seramik'], blurb:'Deniz ticareti, koloniler ve şehir-devlet kültürü ile Akdeniz tarihini etkiledi.', box:[20,35,28,41], label:[10,-15] },
+      { name:'Norse / Viking', lon:10, lat:60, color:'#6b72a6', stroke:'#d4d8ff', era:'793 – 1066', region:'İskandinavya', resources:['Kürk','Balık','Kereste'], blurb:'Denizcilik, keşif ve ticaret ağı ile Kuzey Avrupa’dan geniş alanlara ulaştılar.', box:[5,56,24,67], label:[10,-15] },
+      { name:'Antik Mısır', lon:31, lat:27, color:'#8d7f39', stroke:'#f2e39f', era:'MÖ 3100 – MÖ 30', region:'Nil Deltası / Mısır', resources:['Tahıl','Papirüs','Altın'], blurb:'Nil’in bereketiyle yükselen ve Akdeniz-Kızıldeniz ticaretinde kilit rol oynayan uygarlık.', box:[28,22,34,31], label:[10,24] },
+      { name:'Nubia / Kuş', lon:32, lat:18, color:'#8d7f39', stroke:'#f2e39f', era:'MÖ 1070 – MS 350', region:'Sudan / Nil Orta Havzası', resources:['Altın','Fildişi','Sığır'], blurb:'Nil boyunca Mısır ile Afrika içleri arasında ticaret ve kültürel etkileşim kuran güç.', box:[29,13,36,21], label:[10,26] },
+      { name:'Aksum', lon:39, lat:14, color:'#8d7f39', stroke:'#f2e39f', era:'100 – 940', region:'Etiyopya / Eritre', resources:['Fildişi','Altın','Tütsü'], blurb:'Kızıldeniz’in stratejik ticaret düğümlerinden biri; Afrika ile Arabistan arasında köprü.', box:[36,10,43,17], label:[10,24] },
+      { name:'Mali İmparatorluğu', lon:-5, lat:14, color:'#8d7f39', stroke:'#f2e39f', era:'1235 – 1600', region:'Batı Afrika', resources:['Altın','Tuz','Kola fıstığı'], blurb:'Sahra ticaret yollarını kontrol eden, Timbuktu ile zenginleşen büyük Afrika devleti.', box:[-11,10,1,19], label:[10,-16] },
+      { name:'Büyük Zimbabve', lon:30, lat:-20, color:'#8d7f39', stroke:'#f2e39f', era:'1100 – 1450', region:'Güneydoğu Afrika', resources:['Altın','Sığır','Fildişi'], blurb:'Taş yerleşimleri ve Hint Okyanusu ticaretine açılan bağlantılarıyla tanınan merkez.', box:[25,-23,33,-17], label:[10,24] },
+      { name:'Hitit', lon:35, lat:39, color:'#59847e', stroke:'#bfeae1', era:'MÖ 1600 – MÖ 1178', region:'Anadolu', resources:['Demir','Tahıl','At'], blurb:'Anadolu merkezli güç; metal işçiliği, kara ticareti ve diplomatik yazışmalarıyla öne çıktı.', box:[31,36,40,42], label:[10,-18] },
+      { name:'Fenike', lon:35.5, lat:33.5, color:'#59847e', stroke:'#bfeae1', era:'MÖ 1500 – MÖ 300', region:'Levant', resources:['Mor boya','Sedir ağacı','Cam'], blurb:'Denizci tüccarlar; Akdeniz kolonileri ve alfabenin yayılımıyla tanınan kültür.', box:[33,31,37.5,35.5], label:[10,22] },
+      { name:'Mezopotamya', lon:44, lat:33, color:'#59847e', stroke:'#bfeae1', era:'MÖ 3500+', region:'Fırat-Dicle Havzası', resources:['Arpa','Yünlü tekstil','Hurma'], blurb:'Sümer, Akad, Babil ve Asur’un şehir ağlarıyla örülü bereketli ticaret coğrafyası.', box:[39,30,48,36], label:[10,-16] },
+      { name:'Pers İmparatorluğu', lon:53, lat:32, color:'#59847e', stroke:'#bfeae1', era:'MÖ 550 – MÖ 330', region:'İran Platosu', resources:['At','Tahıl','Gümüş'], blurb:'Kraliyet Yolu ve geniş satraplık sistemiyle kıtalar arası ticaretin omurgasını kurdu.', box:[47,27,62,37], label:[12,-18] },
+      { name:'Osmanlı', lon:29, lat:40, color:'#b66d45', stroke:'#ffd8a4', era:'1299 – 1922', region:'Anadolu / Balkanlar', resources:['Tahıl','İpek','Baharat geçişi'], blurb:'Kıtaları bağlayan deniz ve kara yollarını kontrol eden çok merkezli imparatorluk.', box:[19,35,39,45], label:[10,18] },
+      { name:'İndus Vadisi', lon:68, lat:27, color:'#8a5c9b', stroke:'#efcffc', era:'MÖ 3300 – MÖ 1300', region:'Pakistan / Kuzeybatı Hindistan', resources:['Pamuk','Tahıl','Boncuk işi'], blurb:'Planlı kentleri ve uzak bölgelere uzanan ticaret ağlarıyla erken bir şehir uygarlığı.', box:[63,23,72,31], label:[-65,-10] },
+      { name:'Maurya', lon:78, lat:25, color:'#8a5c9b', stroke:'#efcffc', era:'MÖ 322 – MÖ 185', region:'Kuzey Hindistan', resources:['Pamuk','Baharat','Fildişi'], blurb:'Hint ticaret hatlarını tek çatı altında birleştiren büyük kara imparatorluğu.', box:[72,18,85,29], label:[10,22] },
+      { name:'Han Çin’i', lon:112, lat:34, color:'#8a5c9b', stroke:'#efcffc', era:'MÖ 206 – MS 220', region:'Kuzey Çin', resources:['İpek','Demir','Çay'], blurb:'İpek Yolu’nun büyük güçlerinden biri; bürokrasi ve teknolojiyle öne çıktı.', box:[103,29,118,39], label:[10,26] },
+      { name:'Tang Çin’i', lon:108, lat:34, color:'#8a5c9b', stroke:'#efcffc', era:'618 – 907', region:'Çin', resources:['İpek','Porselen','Çay'], blurb:'Kozmopolit şehirleri ve canlı dış ticaretiyle Asya’nın en parlak dönemlerinden biri.', box:[100,27,114,37], label:[10,-18] },
+      { name:'Moğol İmparatorluğu', lon:103, lat:47, color:'#59847e', stroke:'#bfeae1', era:'1206 – 1368', region:'Orta Asya', resources:['At','Kürk','İpek yolu vergileri'], blurb:'Avrasya’yı geniş ölçekte birleştirerek ticaret, haberleşme ve taşımayı hızlandırdı.', box:[85,40,118,52], label:[10,-18] },
+      { name:'Khmer', lon:104, lat:13, color:'#8a5c9b', stroke:'#efcffc', era:'802 – 1431', region:'Kamboçya / Angkor', resources:['Pirinç','Kereste','Baharat'], blurb:'Su mühendisliği ve tarımsal zenginliğiyle Güneydoğu Asya’da büyük etki kurdu.', box:[100,10,107,16], label:[10,24] },
+      { name:'Yamato Japonya', lon:135, lat:35, color:'#8a5c9b', stroke:'#efcffc', era:'250 – 710+', region:'Japonya', resources:['Pirinç','İpek','Kılıç çeliği'], blurb:'Ada ticareti, zanaat ve merkezi saray kültürü ile erken Japon devletinin temeli.', box:[132,31,141,39], label:[10,-14] },
+      { name:'Aborjin Ticaret Ağları', lon:133, lat:-25, color:'#8d7f39', stroke:'#f2e39f', era:'Antik çağlardan 18. yy öncesine', region:'Avustralya', resources:['Midye kabuğu','Okra','Boya taşı'], blurb:'Avustralya kıtasındaki yerli topluluklar arasında uzun mesafeli değişim ağları ve ritüel ticaret bulunuyordu.', box:[122,-30,141,-19], label:[10,24] }
+    ];
+
+    const civHistoryNotes = {
+      "Maya": "Maya şehir devletleri tek bir imparatorluk yerine Tikal, Palenque, Calakmul ve Chichén Itzá gibi merkezlerin rekabetiyle gelişti. Astronomi, takvim sistemi, hiyeroglif yazı ve piramitli tören alanlarıyla öne çıktılar; kakao, tuz, obsidyen ve yeşim gibi mallar bölgesel ticaretin temel parçalarıydı.",
+      "Aztek": "Aztek gücü Tenochtitlan merkezli Üçlü İttifak etrafında yükseldi. Göl üzerindeki başkent, pazar düzeni, chinampa tarımı ve haraç sistemiyle büyük nüfusu besledi; bu yüzden oyunda yüksek üretim ve saldırı baskısı kurabilen ama komşularıyla sürekli gerilim yaşayan bir medeniyet gibi düşünülebilir.",
+      "İnka": "İnka Devleti And Dağları boyunca yollar, köprüler, depolar ve quipu kayıt sistemiyle çok farklı coğrafyaları birbirine bağladı. Para ekonomisinden çok emek yükümlülüğü ve merkezi dağıtım düzeni önem kazandı; patates, lama yünü ve dağ madenciliği bu yapının ekonomik bel kemiğini oluşturdu.",
+      "Kartaca": "Kartaca, Fenike kökenli bir liman kenti olarak Batı Akdeniz ticaretini kontrol etmeye çalıştı. Denizcilik, koloni ağları ve paralı asker kullanımıyla güçlendi; Roma ile yaptığı Pön Savaşları Akdeniz hâkimiyeti için verilen en büyük mücadelelerden biri oldu.",
+      "Roma": "Roma önce İtalya’da, sonra Akdeniz çevresinde yol, hukuk, vergi ve ordu düzeniyle genişledi. Tahıl sevkiyatı, zeytinyağı, şarap, madenler ve eyaletlerden gelen vergiler imparatorluk ekonomisini taşıdı; güçlü altyapısı oyunda yüksek savunma ve düzenli gelir fikrine karşılık gelir.",
+      "Antik Yunan": "Antik Yunan dünyası Atina, Sparta, Korint ve Milet gibi şehir devletlerinden oluşuyordu. Deniz ticareti, koloniler, zeytinyağı, şarap ve seramik ihracatı ekonominin temel unsurlarıydı; felsefe, tiyatro, bilim ve demokrasi deneyimleri kültürel etkisini çok uzun süre korudu.",
+      "Norse / Viking": "Vikingler sadece akıncı değil, aynı zamanda tüccar, denizci ve yerleşimciydi. Uzun gemileriyle Kuzey Atlantik’ten Karadeniz’e kadar ulaştılar; kürk, balık, kereste, kehribar ve köle ticareti ağlarında rol oynadılar. Haritadaki okyanus bağlantıları bu hareketliliği temsil eder.",
+      "Antik Mısır": "Antik Mısır’ın gücü Nil’in düzenli taşkınlarına, tahıl üretimine ve merkezi bürokrasiye dayanıyordu. Firavun otoritesi, tapınak ekonomisi, piramitler, papirüs kayıtları ve altın kaynakları Mısır’ı binlerce yıl boyunca Akdeniz ve Afrika arasında önemli bir merkez yaptı.",
+      "Nubia / Kuş": "Nubia ve Kuş krallıkları Nil’in güneyindeki altın, fildişi ve hayvan kaynaklarıyla zenginleşti. Zaman zaman Mısır’la rekabet ettiler, hatta Kuş hükümdarları Mısır’da 25. Hanedanı kurdu. Bu yüzden hem ticari geçiş hem de güçlü savunma kimliği taşır.",
+      "Aksum": "Aksum, Kızıldeniz ve Hint Okyanusu ticaret yollarına bağlanan stratejik bir Afrika krallığıydı. Kendi parasını basması, liman ticareti ve fildişi-altın-tütsü hatlarıyla öne çıktı; Afrika, Arabistan ve Akdeniz dünyası arasında ekonomik köprü kurdu.",
+      "Mali İmparatorluğu": "Mali İmparatorluğu Sahra altı altın kaynaklarıyla Kuzey Afrika tuz yollarını birleştirdi. Mansa Musa dönemi zenginlik ve prestij bakımından efsaneleşti; Timbuktu ise eğitim, kitap ve ticaret merkezi hâline geldi. Oyunda altın ve ticaret ağı açısından özel bir karakter taşır.",
+      "Büyük Zimbabve": "Büyük Zimbabve, taş mimarisi ve bölgesel ticaret ağlarıyla Güney Afrika’nın önemli merkezlerinden biriydi. İç bölgelerdeki altın ve sığır zenginliği, Hint Okyanusu kıyısındaki ticaret bağlantılarıyla birleşti; bu nedenle yerel üretim ile dış ticareti bağlayan bir rol oynar.",
+      "Hitit": "Hititler Anadolu’da güçlü kaleler, diplomatik arşivler ve savaş arabalarıyla tanındı. Mısır’la Kadeş Savaşı ve ardından yapılan antlaşma, eski dünyanın en bilinen diplomatik olaylarındandır. Demir, tahıl ve at kaynakları Hititleri kara gücü olarak güçlü kılar.",
+      "Fenike": "Fenikeliler bugünkü Lübnan kıyılarındaki şehirlerden Akdeniz’e yayılan tüccar denizcilerdi. Mor boya, sedir ağacı, cam işçiliği ve alfabe aktarımıyla tanındılar. Kartaca gibi koloniler kurarak deniz ticaretinde kalıcı bir iz bıraktılar.",
+      "Mezopotamya": "Mezopotamya, Fırat ve Dicle arasında Sümer, Akad, Babil ve Asur gibi birçok uygarlığın doğduğu bölgedir. Yazı, şehirleşme, sulama, hukuk metinleri ve tapınak ekonomisi burada gelişti. Arpa, hurma ve tekstil üretimi erken kent ekonomisini besledi.",
+      "Pers İmparatorluğu": "Ahameniş Persleri satraplık sistemi, Kraliyet Yolu ve haberleşme ağıyla çok geniş bir coğrafyayı yönetti. Farklı halkları vergi ve idare düzeniyle bağladı; at, gümüş, tahıl ve yol güvenliği imparatorluğun stratejik gücünü artırdı.",
+      "Osmanlı": "Osmanlılar Anadolu, Balkanlar, Ortadoğu ve Kuzey Afrika’ya yayılan çok merkezli bir imparatorluk kurdu. İstanbul’un fethi, Akdeniz-Karadeniz ticareti, vergi düzeni, tımar sistemi ve baharat/ipek geçişleri ekonomik yapının önemli parçalarıydı.",
+      "İndus Vadisi": "İndus Vadisi uygarlığı Harappa ve Mohenjo-daro gibi planlı şehirleriyle dikkat çeker. Standart ağırlıklar, kanalizasyon sistemleri ve uzak ticaret bağlantıları erken şehir ekonomisinin gelişmişliğini gösterir. Pamuk ve boncuk işçiliği önemli üretim alanlarıydı.",
+      "Maurya": "Maurya İmparatorluğu, Hindistan alt kıtasında geniş bir siyasi birlik kurdu. Chandragupta ve Aşoka dönemlerinde yönetim, vergi, yollar ve ticaret güçlendi. Aşoka’nın Budizmi desteklemesi kültürel etkiyi artırırken, pamuk, baharat ve fildişi ticareti ekonomiyi besledi.",
+      "Han Çin’i": "Han Çin’i güçlü bürokrasi, demir üretimi, tarım vergileri ve İpek Yolu bağlantılarıyla Doğu Asya’nın büyük güçlerinden biri oldu. Kâğıt, devlet sınavlarına giden düşünsel gelenekler ve sınır savunmaları uzun vadeli Çin devlet yapısının temelini güçlendirdi.",
+      "Tang Çin’i": "Tang dönemi, Çin tarihinin en kozmopolit çağlarından biri sayılır. Chang’an büyük bir dünya başkenti gibiydi; İpek Yolu, porselen, çay, şiir, Budizm ve dış ticaret imparatorluğun yumuşak gücünü artırdı. Oyunda ticaret ve kültür gelişimine çok uygundur.",
+      "Moğol İmparatorluğu": "Moğollar kısa sürede Avrasya’nın çok büyük bölümünü birleştirdi. Atlı ordu, haberleşme istasyonları ve güvenli ticaret yolları sayesinde doğu-batı bağlantıları hızlandı. Yıkıcı fetihlerin yanında Pax Mongolica dönemi ticaret ve bilgi akışını da güçlendirdi.",
+      "Khmer": "Khmer İmparatorluğu Angkor merkezli su kanalları, baraylar ve pirinç tarımıyla büyüdü. Angkor Wat gibi yapılar hem dini hem siyasi gücü temsil eder. Su yönetimi sayesinde yüksek nüfus ve üretim kapasitesi sağladı; bu yüzden tarım ve altyapı gelişimine uygundur.",
+      "Yamato Japonya": "Yamato dönemi Japon devlet geleneğinin erken çekirdeğini oluşturdu. Saray kültürü, klan ilişkileri, pirinç tarımı, metal işçiliği ve Kore-Çin etkileriyle şekillendi. Ada konumu nedeniyle savunma ve seçici dış etkileşim teması güçlüdür.",
+      "Aborjin Ticaret Ağları": "Avustralya’daki Aborjin toplulukları çok eski dönemlerden beri kıta içinde bilgi, ritüel nesne, boya taşı, midye kabuğu ve gıda kaynaklarını paylaşan ağlar kurdu. Songlines denen kültürel rotalar hem hafıza hem yön bulma hem de toplumsal bağ işlevi gördü."
+};
+
+    const grid = document.getElementById('grid');
+    const continents = document.getElementById('continents');
+    const markersGroup = document.getElementById('markers');
+    const territoriesGroup = document.getElementById('territories');
+    const routesGroup = document.getElementById('routes');
+    const tooltip = document.getElementById('tooltip');
+    const mapWrap = document.getElementById('mapWrap');
+    const mapViewport = document.getElementById('mapViewport');
+    const atlasSvg = document.getElementById('atlasSvg');
+    const zoomInBtn = document.getElementById('zoomInBtn');
+    const zoomOutBtn = document.getElementById('zoomOutBtn');
+    const zoomResetBtn = document.getElementById('zoomResetBtn');
+    const infoCard = document.getElementById('infoCard');
+
+    for(let x=100;x<1400;x+=100){
+      const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+      l.setAttribute('x1',x); l.setAttribute('x2',x); l.setAttribute('y1',0); l.setAttribute('y2',760); grid.appendChild(l);
+    }
+    for(let y=100;y<760;y+=100){
+      const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+      l.setAttribute('x1',0); l.setAttribute('x2',1400); l.setAttribute('y1',y); l.setAttribute('y2',y); grid.appendChild(l);
+    }
+
+    continentsData.forEach(c => {
+      const p = document.createElementNS('http://www.w3.org/2000/svg','polygon');
+      p.setAttribute('class','continent');
+      p.setAttribute('points', polyToString(c.points));
+      continents.appendChild(p);
+    });
+
+    const iconFor = name => icons[name] || '📦';
+    const formatScore = n => Number.isInteger(n) ? n : n.toFixed(1);
+    const multiplierFor = civ => civ ? (civStrength[civ.name] || 1) : 1;
+    const strengthText = mult => mult >= 1.5 ? 'Çok güçlü' : mult >= 1.3 ? 'Güçlü' : mult > 1 ? 'Bölgesel güçlü' : 'Dengeli';
+
+    function scoreEntries(name, multiplier=1){
+      const scores = resourceScores[name] || {};
+      return Object.entries(scores)
+        .map(([key, val]) => ({key, val, boosted: Math.round(val * multiplier)}))
+        .sort((a,b) => b.val - a.val);
+    }
+
+    function scoreTags(name, multiplier=1){
+      const entries = scoreEntries(name, multiplier);
+      return `<div class="scoreTags">${entries.map((e, i) => {
+        const cat = economyByKey[e.key];
+        return `<span class="tag ${i===0 ? 'primary' : ''}">${cat.icon} ${cat.name.split(' / ')[0]} +${e.boosted}</span>`;
+      }).join('')}</div>`;
+    }
+
+    function scoreMiniText(name, civ){
+      const mult = multiplierFor(civ);
+      return scoreEntries(name, mult).map(e => `${economyByKey[e.key].name.split(' / ')[0]} +${e.boosted}`).join(', ');
+    }
+
+    function resourceHTML(name, civ=null){
+      const mult = multiplierFor(civ);
+      const baseTotal = Object.values(resourceScores[name] || {}).reduce((a,b)=>a+b,0);
+      return `<div class="res"><div class="resIcon">${iconFor(name)}</div><div class="resText"><strong>${name}</strong><span>${scoreMiniText(name, civ || {name:''})}</span>${scoreTags(name, mult)}<div class="resourceNote">Temel değer ${baseTotal} puan; ${civ ? `${strengthText(mult)} medeniyet çarpanı x${mult.toFixed(2)} ile artırıldı.` : 'referans puanıdır.'}</div></div></div>`;
+    }
+
+    function civTotals(civ){
+      const mult = multiplierFor(civ);
+      const totals = {tarim:0,hammadde:0,zanaat:0,ticaret:0};
+      civ.resources.forEach(r => {
+        Object.entries(resourceScores[r] || {}).forEach(([key,val]) => totals[key] += val * mult);
+      });
+      Object.keys(totals).forEach(k => totals[k] = Math.round(totals[k]));
+      return totals;
+    }
+
+    function scoreSummaryHTML(civ){
+      const totals = civTotals(civ);
+      const mult = multiplierFor(civ);
+      return `<div class="scoreGrid">${economyCategories.map(cat => `<div class="scoreBox"><strong>${cat.icon} ${cat.name.split(' / ')[0]}</strong><span>+${totals[cat.key]}</span></div>`).join('')}</div><p class="resourceNote">Medeniyet gücü: <strong>${strengthText(mult)}</strong> · puan çarpanı x${mult.toFixed(2)}</p>`;
+    }
+
+    function renderEconomyReference(){
+      const intro = document.getElementById('economyIntro');
+      const ref = document.getElementById('resourceReference');
+      if(!intro || !ref) return;
+      intro.innerHTML = economyCategories.map(cat => `<div class="econSummary"><strong>${cat.icon} ${cat.name}</strong><span>${cat.short}</span></div>`).join('');
+      const resourcesByPrimary = Object.fromEntries(economyCategories.map(c => [c.key, []]));
+      Object.keys(resourceScores).sort((a,b)=>a.localeCompare(b,'tr')).forEach(name => {
+        const primary = scoreEntries(name,1)[0].key;
+        resourcesByPrimary[primary].push(name);
+      });
+      ref.innerHTML = economyCategories.map(cat => `<div class="econCol"><h3>${cat.icon} ${cat.name}</h3><div class="econList">${resourcesByPrimary[cat.key].map(name => `<div class="econItem"><div class="econName"><span>${iconFor(name)}</span> ${name}</div>${scoreTags(name,1)}</div>`).join('')}</div></div>`).join('');
+    }
+
+    function baseCivTotals(civ){
+      const totals = {tarim:0,hammadde:0,zanaat:0,ticaret:0};
+      civ.resources.forEach(r => {
+        Object.entries(resourceScores[r] || {}).forEach(([key,val]) => totals[key] += val);
+      });
+      return totals;
+    }
+
+    function dominantEconomyKey(civ){
+      const totals = baseCivTotals(civ);
+      return Object.entries(totals).sort((a,b)=>b[1]-a[1])[0][0];
+    }
+
+    function applyEconomyColors(){
+      civs.forEach(civ => {
+        const dominantKey = dominantEconomyKey(civ);
+        const palette = economyPalette[dominantKey];
+        civ.color = palette.fill;
+        civ.stroke = palette.stroke;
+        civ.dominantKey = dominantKey;
+        civ.dominantLabel = palette.name;
+        civ.shortName = shortNames[civ.name] || civ.name;
+        civ.label = labelOffsets[civ.name] || civ.label;
+      });
+    }
+
+    function areaPolygon(civ){
+      const predefined = civAreas[civ.name];
+      if(predefined) return polyToString(predefined);
+      const [w,s,e,n] = civ.box;
+      const dx = (e - w);
+      const dy = (n - s);
+      const pts = [
+        [w + dx*0.10, n - dy*0.04], [w + dx*0.28, n + dy*0.03], [w + dx*0.54, n + dy*0.05], [w + dx*0.82, n - dy*0.02],
+        [e + dx*0.05, n - dy*0.18], [e + dx*0.07, n - dy*0.43], [e + dx*0.03, s + dy*0.72], [e - dx*0.04, s + dy*0.18],
+        [e - dx*0.14, s - dy*0.06], [w + dx*0.67, s - dy*0.05], [w + dx*0.39, s + dy*0.00], [w + dx*0.14, s + dy*0.06],
+        [w - dx*0.03, s + dy*0.28], [w - dx*0.06, s + dy*0.58], [w - dx*0.03, n - dy*0.28]
+      ];
+      return polyToString(pts);
+    }
+
+    function routePath(civA, civB, type='land'){
+      const [x1,y1] = displayXY(civA);
+      const [x2,y2] = displayXY(civB);
+      const mx = (x1 + x2) / 2;
+      const my = (y1 + y2) / 2;
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const dist = Math.hypot(dx, dy) || 1;
+      const nx = -dy / dist;
+      const ny = dx / dist;
+      const curve = type === 'ocean' ? Math.min(44, dist * 0.11) : Math.min(22, dist * 0.05);
+      const direction = (x1 < x2 ? 1 : -1);
+      const cx = mx + nx * curve * direction;
+      const cy = my + ny * curve * direction;
+      return `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    }
+
+    let pinnedCivName = null;
+    const territoryEls = new Map();
+    const markerEls = new Map();
+    const routeEls = [];
+
+    const bgMusic = document.getElementById('bgMusic');
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    const nextTrackBtn = document.getElementById('nextTrackBtn');
+    const currentMusicDisplay = document.getElementById('currentMusicDisplay');
+    const musicPlaylist = [{"file":"Mourning At Dawn.mp3","name":"Bir Gencin Ağıtı","src":"assets/audio/Mourning At Dawn.mp3"},{"file":"Fire Map Run.mp3","name":"Aborjin Koşuşturmacası","src":"assets/audio/Fire Map Run.mp3"},{"file":"Cusco Map Table.mp3","name":"Güney Afrika Eğlencesi","src":"assets/audio/Cusco Map Table.mp3"},{"file":"Rice Paper Tactics.mp3","name":"Kung Fu Cihan","src":"assets/audio/Rice Paper Tactics.mp3"},{"file":"Banner Over Maps.mp3","name":"Varsayılan Oyun Müziği","src":"assets/audio/Banner Over Maps.mp3"},{"file":"Crown of Stone.mp3","name":"Hans Dursun","src":"assets/audio/Crown of Stone.mp3"}];
+    let currentTrackIndex = -1;
+    let musicDeck = [];
+    let audioCtx = null;
+    let soundEnabled = true;
+    let firstAudioGestureHandled = false;
+
+    function shuffleMusicDeck(){
+      musicDeck = musicPlaylist.map((_, index) => index);
+      for(let i = musicDeck.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [musicDeck[i], musicDeck[j]] = [musicDeck[j], musicDeck[i]];
+      }
+      if(musicDeck.length > 1 && musicDeck[0] === currentTrackIndex){
+        const swapIndex = Math.floor(Math.random() * (musicDeck.length - 1)) + 1;
+        [musicDeck[0], musicDeck[swapIndex]] = [musicDeck[swapIndex], musicDeck[0]];
+      }
+    }
+
+    function nextMusicIndex(){
+      if(!musicDeck.length) shuffleMusicDeck();
+      return musicDeck.shift();
+    }
+
+    function updateCurrentMusicDisplay(status='idle'){
+      if(!currentMusicDisplay) return;
+      const track = musicPlaylist[currentTrackIndex];
+      const label = track ? track.name : 'Başlatılmadı';
+      currentMusicDisplay.classList.toggle('paused', status !== 'playing');
+      const prefix = status === 'playing' ? '🎵 Çalıyor' : status === 'paused' ? '⏸️ Duraklatıldı' : '🎵 Müzik';
+      currentMusicDisplay.innerHTML = `<span class="musicDot"></span><span>${prefix}: ${label}</span>`;
+    }
+
+    function loadMusicTrack(index){
+      if(!bgMusic || !musicPlaylist[index]) return;
+      currentTrackIndex = index;
+      bgMusic.loop = false;
+      bgMusic.src = musicPlaylist[index].src;
+      bgMusic.load();
+      updateCurrentMusicDisplay('paused');
+    }
+
+    function loadRandomMusicTrack(){
+      loadMusicTrack(nextMusicIndex());
+    }
+
+    async function skipToNextMusicTrack(){
+      if(!bgMusic || !musicPlaylist.length) return;
+      const wasPlaying = soundEnabled && !bgMusic.paused;
+      loadRandomMusicTrack();
+      if(soundEnabled && (wasPlaying || firstAudioGestureHandled)){
+        getAudioContext();
+        await startBackgroundMusic();
+      } else {
+        updateCurrentMusicDisplay('paused');
+      }
+    }
+
+    function getAudioContext(){
+      if(!soundEnabled) return null;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if(!AudioContextClass) return null;
+      if(!audioCtx) audioCtx = new AudioContextClass();
+      if(audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function updateSoundButton(state='idle'){
+      if(!soundToggleBtn) return;
+      soundToggleBtn.classList.remove('playing','muted','needsTap');
+      if(!soundEnabled){
+        soundToggleBtn.textContent = '🔇 Ses Kapalı';
+        soundToggleBtn.classList.add('muted');
+        soundToggleBtn.title = 'Arka plan müziği ve efektleri aç';
+        return;
+      }
+      const isPlaying = bgMusic && !bgMusic.paused;
+      if(isPlaying){
+        soundToggleBtn.textContent = '🔊 Ses Açık';
+        soundToggleBtn.classList.add('playing');
+        soundToggleBtn.title = 'Arka plan müziği ve efektleri kapat';
+      } else {
+        soundToggleBtn.textContent = state === 'blocked' ? '🔈 Sesi Başlat' : '🔈 Sesi Başlat';
+        soundToggleBtn.classList.add('needsTap');
+        soundToggleBtn.title = 'Tarayıcı sesi başlatmak için bir tıklama ister';
+      }
+    }
+
+    async function startBackgroundMusic(){
+      if(!bgMusic || !soundEnabled || !musicPlaylist.length) return false;
+      bgMusic.volume = 0.32;
+      bgMusic.loop = false;
+      if(currentTrackIndex < 0 || !bgMusic.src) loadRandomMusicTrack();
+      try{
+        await bgMusic.play();
+        updateCurrentMusicDisplay('playing');
+        updateSoundButton('playing');
+        return true;
+      }catch(err){
+        updateCurrentMusicDisplay('paused');
+        updateSoundButton('blocked');
+        return false;
+      }
+    }
+
+    function stopGameAudio(){
+      if(bgMusic) bgMusic.pause();
+      updateCurrentMusicDisplay('paused');
+      updateSoundButton('muted');
+    }
+
+    bgMusic?.addEventListener('ended', async () => {
+      if(!soundEnabled || !bgMusic) return;
+      loadRandomMusicTrack();
+      try{
+        await bgMusic.play();
+        updateCurrentMusicDisplay('playing');
+        updateSoundButton('playing');
+      }catch(err){
+        updateCurrentMusicDisplay('paused');
+        updateSoundButton('blocked');
+      }
+    });
+
+    bgMusic?.addEventListener('play', () => updateCurrentMusicDisplay('playing'));
+    bgMusic?.addEventListener('pause', () => updateCurrentMusicDisplay('paused'));
+
+    function handleFirstAudioGesture(evt){
+      if(firstAudioGestureHandled || !soundEnabled) return;
+      if(evt && evt.target && evt.target.closest && evt.target.closest('#soundToggleBtn')) return;
+      firstAudioGestureHandled = true;
+      getAudioContext();
+      startBackgroundMusic();
+    }
+
+    function showBattleVisualEffect(success, attackerName, targetName, chance){
+      const target = civByName[targetName];
+      const attacker = civByName[attackerName];
+      const targetMarker = markerEls.get(targetName);
+      const attackerMarker = markerEls.get(attackerName);
+      const targetClass = success ? 'battle-captured' : 'battle-repelled';
+      if(targetMarker){
+        targetMarker.classList.remove('battle-captured','battle-repelled');
+        void targetMarker.getBoundingClientRect();
+        targetMarker.classList.add(targetClass);
+        setTimeout(() => targetMarker.classList.remove(targetClass), 1250);
+      }
+      if(attackerMarker && success){
+        attackerMarker.classList.remove('battle-captured');
+        void attackerMarker.getBoundingClientRect();
+        attackerMarker.classList.add('battle-captured');
+        setTimeout(() => attackerMarker.classList.remove('battle-captured'), 1050);
+      }
+      const fx = document.createElement('div');
+      fx.className = `battleFx ${success ? 'victory' : 'defeat'}`;
+      const count = success ? 26 : 18;
+      const icons = success ? ['✦','★','◆','✹','✧'] : ['✖','▾','•','⌄','✸'];
+      const particles = Array.from({length:count}, (_,i) => {
+        const angle = (Math.PI * 2 * i / count) + (Math.random() * .34);
+        const dist = success ? 130 + Math.random() * 190 : 80 + Math.random() * 145;
+        const x = Math.cos(angle) * dist;
+        const y = Math.sin(angle) * dist * (success ? .78 : .58) + (success ? -24 : 18);
+        const delay = Math.round(Math.random() * 120);
+        const rot = Math.round(Math.random() * 360);
+        return `<span class="battleFxParticle" style="--x:${x.toFixed(0)}px;--y:${y.toFixed(0)}px;--d:${delay}ms;--r:${rot}deg">${icons[i % icons.length]}</span>`;
+      }).join('');
+      const chanceText = Number.isFinite(chance) ? `Başarı şansı: %${Math.round(chance * 100)}` : '';
+      fx.innerHTML = `${particles}<div class="battleFxCard"><div class="battleFxIcon">${success ? '🏆' : '🛡️'}</div><div class="battleFxTitle">${success ? 'Fetih Başarılı!' : 'Saldırı Püskürtüldü!'}</div><div class="battleFxSub">${attacker ? attacker.name : attackerName} → ${target ? target.name : targetName}${chanceText ? ' · ' + chanceText : ''}</div></div>`;
+      document.body.appendChild(fx);
+      setTimeout(() => fx.remove(), 1500);
+    }
+
+    function playUpgradeSfx(){
+      const ctx = getAudioContext();
+      if(!ctx) return;
+      const now = ctx.currentTime;
+      const notes = [523.25, 659.25, 783.99];
+      notes.forEach((freq, i) => {
+        const start = now + i * 0.055;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.13, start + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.23);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.25);
+      });
+    }
+
+    function playAttackSfx(success=true){
+      const ctx = getAudioContext();
+      if(!ctx) return;
+      const now = ctx.currentTime;
+
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.0001, now);
+      master.gain.exponentialRampToValueAtTime(success ? 0.72 : 0.62, now + 0.018);
+      master.gain.exponentialRampToValueAtTime(0.0001, now + (success ? 1.18 : 1.04));
+      master.connect(ctx.destination);
+
+      const playTone = ({freq, start=0, dur=.22, type='triangle', vol=.12, endFreq=null, pan=0}) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now + start);
+        if(endFreq){
+          osc.frequency.exponentialRampToValueAtTime(Math.max(32, endFreq), now + start + dur);
+        }
+        gain.gain.setValueAtTime(0.0001, now + start);
+        gain.gain.exponentialRampToValueAtTime(vol, now + start + 0.018);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
+        if(panner){
+          panner.pan.setValueAtTime(pan, now + start);
+          osc.connect(gain).connect(panner).connect(master);
+        } else {
+          osc.connect(gain).connect(master);
+        }
+        osc.start(now + start);
+        osc.stop(now + start + dur + 0.035);
+      };
+
+      const playNoise = ({start=0, dur=.22, vol=.12, filterType='bandpass', freq=700, q=.9}) => {
+        const buffer = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for(let i=0;i<data.length;i++){
+          const t = i / data.length;
+          const fade = Math.pow(1 - t, 2.4);
+          data[i] = (Math.random() * 2 - 1) * fade;
+        }
+        const source = ctx.createBufferSource();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+        source.buffer = buffer;
+        filter.type = filterType;
+        filter.frequency.setValueAtTime(freq, now + start);
+        filter.Q.setValueAtTime(q, now + start);
+        gain.gain.setValueAtTime(0.0001, now + start);
+        gain.gain.exponentialRampToValueAtTime(vol, now + start + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
+        source.connect(filter).connect(gain).connect(master);
+        source.start(now + start);
+        source.stop(now + start + dur + 0.035);
+      };
+
+      if(success){
+        // Zafer: kısa davul vuruşu + yükselen fanfar + parlak ödül çınlaması.
+        playTone({freq:98, start:0.00, dur:.24, type:'sine', vol:.26, endFreq:54});
+        playNoise({start:.012, dur:.16, vol:.10, filterType:'lowpass', freq:360, q:.7});
+
+        const fanfare = [392.00, 523.25, 659.25, 783.99, 1046.50];
+        fanfare.forEach((freq, i) => {
+          const st = 0.08 + i * 0.105;
+          playTone({freq, start:st, dur:.34, type:'sawtooth', vol:i === fanfare.length - 1 ? .105 : .085, pan:i % 2 ? .12 : -.12});
+          playTone({freq:freq * 1.005, start:st + .006, dur:.32, type:'triangle', vol:i === fanfare.length - 1 ? .075 : .052, pan:i % 2 ? -.1 : .1});
+        });
+        [1318.51, 1567.98, 2093.00].forEach((freq, i) => {
+          playTone({freq, start:.42 + i * .075, dur:.28, type:'sine', vol:.045, pan:i === 1 ? .22 : -.18});
+        });
+        playNoise({start:.52, dur:.33, vol:.045, filterType:'highpass', freq:2600, q:.6});
+      } else {
+        // Yenilgi: kalkan kırılması hissi + aşağı düşen karanlık üç nota + boğuk yankı.
+        playTone({freq:118, start:0.00, dur:.28, type:'square', vol:.20, endFreq:45});
+        playNoise({start:.018, dur:.24, vol:.18, filterType:'bandpass', freq:260, q:1.1});
+
+        const fall = [392.00, 293.66, 220.00, 146.83];
+        fall.forEach((freq, i) => {
+          const st = .10 + i * .135;
+          playTone({freq, start:st, dur:.34, type:i < 2 ? 'triangle' : 'sawtooth', vol:.085 - i*.008, endFreq:freq * .82, pan:i % 2 ? -.08 : .08});
+        });
+        playTone({freq:73.42, start:.58, dur:.42, type:'sine', vol:.16, endFreq:49.00});
+        playNoise({start:.48, dur:.42, vol:.075, filterType:'lowpass', freq:520, q:.55});
+      }
+    }
+
+
+    function playUiSfx(kind='click'){
+      const ctx = getAudioContext();
+      if(!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(2400, now);
+
+      const presets = {
+        click:{type:'sine', f1:520, f2:390, vol:.055, dur:.075},
+        open:{type:'triangle', f1:420, f2:680, vol:.07, dur:.12},
+        close:{type:'triangle', f1:520, f2:260, vol:.055, dur:.10},
+        turn:{type:'square', f1:330, f2:495, vol:.075, dur:.15},
+        start:{type:'triangle', f1:392, f2:784, vol:.085, dur:.18},
+        zoom:{type:'sine', f1:720, f2:860, vol:.045, dur:.065},
+        toggle:{type:'sine', f1:300, f2:600, vol:.06, dur:.11}
+      };
+      const p = presets[kind] || presets.click;
+      osc.type = p.type;
+      osc.frequency.setValueAtTime(p.f1, now);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(40, p.f2), now + p.dur);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(p.vol, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + p.dur);
+      osc.connect(filter).connect(gain).connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + p.dur + 0.02);
+    }
+
+    function playDeniedSfx(){
+      const ctx = getAudioContext();
+      if(!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(165, now);
+      osc.frequency.exponentialRampToValueAtTime(98, now + .14);
+      gain.gain.setValueAtTime(.0001, now);
+      gain.gain.exponentialRampToValueAtTime(.06, now + .012);
+      gain.gain.exponentialRampToValueAtTime(.0001, now + .16);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + .18);
+    }
+
+    function buttonSoundKind(button){
+      if(button.disabled) return 'denied';
+      if(button.classList.contains('drawerClose')) return 'close';
+      if(button.dataset && button.dataset.drawer) return 'open';
+      if(button.id === 'endTurnBtn') return 'turn';
+      if(button.id === 'startGameBtn') return 'start';
+      if(button.id === 'soundToggleBtn') return 'toggle';
+      if(button.id === 'nextTrackBtn') return 'open';
+      if(button.classList.contains('zoomBtn')) return 'zoom';
+      return 'click';
+    }
+
+    document.addEventListener('click', e => {
+      const button = e.target.closest && e.target.closest('button');
+      if(!button) return;
+      if(button.classList.contains('upgradeBtn') || button.classList.contains('attackBtn')) return;
+      const kind = buttonSoundKind(button);
+      if(kind === 'denied') playDeniedSfx(); else playUiSfx(kind);
+    }, true);
+
+    document.addEventListener('pointerdown', handleFirstAudioGesture);
+    document.addEventListener('keydown', handleFirstAudioGesture);
+
+    soundToggleBtn?.addEventListener('click', async e => {
+      e.preventDefault();
+      e.stopPropagation();
+      firstAudioGestureHandled = true;
+      if(soundEnabled && bgMusic && !bgMusic.paused){
+        soundEnabled = false;
+        stopGameAudio();
+        return;
+      }
+      soundEnabled = true;
+      getAudioContext();
+      await startBackgroundMusic();
+      updateSoundButton();
+    });
+
+    nextTrackBtn?.addEventListener('click', async e => {
+      e.preventDefault();
+      e.stopPropagation();
+      firstAudioGestureHandled = true;
+      if(soundEnabled) getAudioContext();
+      await skipToNextMusicTrack();
+    });
+
+    loadRandomMusicTrack();
+    updateSoundButton('blocked');
+    const players = [
+      {id:'p1', name:'Oyuncu 1', label:'P1', cssClass:'owner-p1'},
+      {id:'p2', name:'Oyuncu 2', label:'P2', cssClass:'owner-p2'}
+    ];
+
+
+    function cleanPlayerName(value, fallback){
+      const cleaned = String(value || '').trim().replace(/\s+/g,' ').slice(0, 18);
+      return cleaned || fallback;
+    }
+
+    function applyPlayerNamesFromInputs(){
+      const p1Input = document.getElementById('player1NameInput');
+      const p2Input = document.getElementById('player2NameInput');
+      players[0].name = cleanPlayerName(p1Input ? p1Input.value : '', 'Oyuncu 1');
+      players[1].name = cleanPlayerName(p2Input ? p2Input.value : '', 'Oyuncu 2');
+    }
+
+    function openPlayerSetup(){
+      closeDrawers?.();
+      const overlay = document.getElementById('playerSetupOverlay');
+      if(!overlay) return;
+      const p1Input = document.getElementById('player1NameInput');
+      const p2Input = document.getElementById('player2NameInput');
+      if(p1Input) p1Input.value = players[0].name || 'Oyuncu 1';
+      if(p2Input) p2Input.value = players[1].name || 'Oyuncu 2';
+      overlay.classList.remove('hidden');
+      setTimeout(() => (p1Input || p2Input)?.focus(), 40);
+    }
+
+    function closePlayerSetup(){
+      const overlay = document.getElementById('playerSetupOverlay');
+      if(overlay) overlay.classList.add('hidden');
+    }
+
+    function startNamedGame(){
+      applyPlayerNamesFromInputs();
+      closePlayerSetup();
+      pinnedCivName = null;
+      clearActiveCiv(true);
+      assignStartingCivilizations();
+    }
+
+    const startingStrengthLimit = 1.25;
+    const resourceKeys = ['tarim','hammadde','zanaat','ticaret'];
+    const resourceIcons = {tarim:'🌾', hammadde:'⛏️', zanaat:'🏺', ticaret:'🛳️'};
+    const resourceShortNames = {tarim:'Tarım', hammadde:'Hammadde', zanaat:'Zanaat', ticaret:'Ticaret'};
+    const civilIncomeBonus = [0, .15, .35, .60];
+    const caravanRates = [0, .10, .20, .35];
+    const attackBonus = [0, 2, 4, 7];
+    const defenseCivilBonus = [0, 2, 4, 7];
+    const attackFailurePenaltyRate = .18;
+    const attackFailureFlatPenalty = {tarim:4, hammadde:7, zanaat:4, ticaret:3};
+    const civilizationPointTarget = 180;
+    const dominationCivTarget = 9;
+    const civilPointBonus = [0, 2, 5, 9];
+    const upgradeDefinitions = {
+      attack: {
+        icon:'⚔️',
+        name:'Saldırı Geliştirmesi',
+        short:'Komşu illere saldırı gücünü artırır.',
+        costs:[
+          {tarim:12,hammadde:18,zanaat:8,ticaret:4},
+          {tarim:20,hammadde:32,zanaat:16,ticaret:8},
+          {tarim:32,hammadde:50,zanaat:28,ticaret:14}
+        ]
+      },
+      civil: {
+        icon:'🏛️',
+        name:'Medeniyet Geliştirmesi',
+        short:'Bu medeniyetin kendi kaynak gelirini artırır.',
+        costs:[
+          {tarim:16,hammadde:12,zanaat:14,ticaret:6},
+          {tarim:28,hammadde:22,zanaat:24,ticaret:10},
+          {tarim:44,hammadde:36,zanaat:40,ticaret:18}
+        ]
+      },
+      caravan: {
+        icon:'🐪',
+        name:'Kervansaray Geliştirmesi',
+        short:'Komşu medeniyetlerin gelirinden yüzde bonus üretir.',
+        costs:[
+          {tarim:8,hammadde:12,zanaat:10,ticaret:18},
+          {tarim:14,hammadde:20,zanaat:18,ticaret:32},
+          {tarim:24,hammadde:34,zanaat:30,ticaret:54}
+        ]
+      }
+    };
+
+    let ownership = new Map();
+    let inventories = {};
+    let civUpgrades = {};
+    let activePlayerIndex = 0;
+    let turnNumber = 1;
+    let gameLog = [];
+    let selectedCivName = null;
+    let attackUsedThisTurn = false;
+    let civilizationScores = {};
+    let gameOver = false;
+    let winnerPlayerId = null;
+
+    function ownerOf(civName){
+      const ownerId = ownership.get(civName);
+      return players.find(player => player.id === ownerId) || null;
+    }
+
+    function activePlayer(){
+      return players[activePlayerIndex];
+    }
+
+    function emptyInventory(){
+      return Object.fromEntries(resourceKeys.map(key => [key, 0]));
+    }
+
+    function cloneInventory(inv){
+      return Object.fromEntries(resourceKeys.map(key => [key, Math.round(inv[key] || 0)]));
+    }
+
+    function addToInventory(inv, gain){
+      resourceKeys.forEach(key => inv[key] = Math.round((inv[key] || 0) + (gain[key] || 0)));
+    }
+
+    function subtractFromInventory(inv, cost){
+      resourceKeys.forEach(key => inv[key] = Math.max(0, Math.round((inv[key] || 0) - (cost[key] || 0))));
+    }
+
+    function hasEnough(inv, cost){
+      return resourceKeys.every(key => (inv[key] || 0) >= (cost[key] || 0));
+    }
+
+    function formatResourceBundle(bundle){
+      return resourceKeys
+        .filter(key => (bundle[key] || 0) > 0)
+        .map(key => `${resourceIcons[key]} ${resourceShortNames[key]} ${Math.round(bundle[key])}`)
+        .join(' · ') || 'Bedelsiz';
+    }
+
+    function costTagsHTML(cost){
+      return `<div class="costLine">${resourceKeys.filter(key => (cost[key] || 0) > 0).map(key => `<span class="costTag">${resourceIcons[key]} ${resourceShortNames[key]} ${cost[key]}</span>`).join('')}</div>`;
+    }
+
+    function shuffleArray(items){
+      const arr = [...items];
+      for(let i = arr.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function startingPool(){
+      return civs.filter(civ => multiplierFor(civ) <= startingStrengthLimit);
+    }
+
+    function ensureCivUpgrade(civName){
+      if(!civUpgrades[civName]) civUpgrades[civName] = {attack:0, civil:0, caravan:0};
+      return civUpgrades[civName];
+    }
+
+    function resetCivUpgrades(){
+      civUpgrades = {};
+      civs.forEach(civ => ensureCivUpgrade(civ.name));
+    }
+
+    function baseIncomeForCiv(civ){
+      return civTotals(civ);
+    }
+
+    function ownIncomeForCiv(civ){
+      const up = ensureCivUpgrade(civ.name);
+      const bonus = civilIncomeBonus[up.civil] || 0;
+      const base = baseIncomeForCiv(civ);
+      const result = emptyInventory();
+      resourceKeys.forEach(key => result[key] = Math.round(base[key] * (1 + bonus)));
+      return result;
+    }
+
+    function caravanIncomeForCiv(civ){
+      const up = ensureCivUpgrade(civ.name);
+      const rate = caravanRates[up.caravan] || 0;
+      const result = emptyInventory();
+      if(!rate || !neighborMap.has(civ.name)) return result;
+      neighborMap.get(civ.name).forEach(neighborName => {
+        const neighbor = civByName[neighborName];
+        if(!neighbor) return;
+        const base = baseIncomeForCiv(neighbor);
+        resourceKeys.forEach(key => result[key] += Math.round(base[key] * rate));
+      });
+      return result;
+    }
+
+    function totalIncomeForCiv(civ){
+      const result = ownIncomeForCiv(civ);
+      addToInventory(result, caravanIncomeForCiv(civ));
+      return result;
+    }
+
+    function incomeForPlayer(playerId){
+      const total = emptyInventory();
+      civs.filter(civ => ownership.get(civ.name) === playerId).forEach(civ => addToInventory(total, totalIncomeForCiv(civ)));
+      return total;
+    }
+
+
+    function resetCivilizationScores(){
+      civilizationScores = {};
+      players.forEach(player => civilizationScores[player.id] = 0);
+      gameOver = false;
+      winnerPlayerId = null;
+    }
+
+    function basePowerPointsForCiv(civ){
+      const mult = multiplierFor(civ);
+      if(mult <= 1.15) return 4;
+      if(mult <= 1.30) return 5;
+      if(mult <= 1.45) return 6;
+      return 7;
+    }
+
+    function civilizationCorePointsForCiv(civ){
+      const up = ensureCivUpgrade(civ.name);
+      return basePowerPointsForCiv(civ) + (civilPointBonus[up.civil] || 0);
+    }
+
+    function civilizationPointsForCiv(civ){
+      return civilizationCorePointsForCiv(civ);
+    }
+
+    function totalResourceIncomeValueForPlayer(playerId){
+      const income = incomeForPlayer(playerId);
+      return Object.values(income).reduce((a,b) => a + b, 0);
+    }
+
+    function incomeCivilizationPointsForPlayer(playerId){
+      return Math.floor(totalResourceIncomeValueForPlayer(playerId) / 4);
+    }
+
+    function combatCivilizationPointsForPlayer(playerId){
+      const combatTotal = civs
+        .filter(civ => ownership.get(civ.name) === playerId)
+        .reduce((sum, civ) => sum + attackPowerForCiv(civ.name) + defensePowerForCiv(civ.name), 0);
+      return Math.floor(combatTotal / 4);
+    }
+
+    function baseCivilizationPointsForPlayer(playerId){
+      return civs
+        .filter(civ => ownership.get(civ.name) === playerId)
+        .reduce((sum, civ) => sum + civilizationCorePointsForCiv(civ), 0);
+    }
+
+    function battleCivilizationPointsForPlayer(playerId){
+      return Math.round(civilizationScores[playerId] || 0);
+    }
+
+    function civilizationPointsBreakdownForPlayer(playerId){
+      const base = baseCivilizationPointsForPlayer(playerId);
+      const income = incomeCivilizationPointsForPlayer(playerId);
+      const combat = combatCivilizationPointsForPlayer(playerId);
+      const battle = battleCivilizationPointsForPlayer(playerId);
+      const total = Math.max(0, base + income + combat + battle);
+      return {base, income, combat, battle, total};
+    }
+
+    function civilizationPointsForPlayer(playerId){
+      return civilizationPointsBreakdownForPlayer(playerId).total;
+    }
+
+    function ownedCountForPlayer(playerId){
+      return civs.filter(civ => ownership.get(civ.name) === playerId).length;
+    }
+
+    function showGameVictoryEffect(player, reason){
+      if(!player) return;
+      document.querySelectorAll('.gameVictoryFx').forEach(el => el.remove());
+      const fx = document.createElement('div');
+      fx.className = 'battleFx victory gameVictoryFx';
+      fx.innerHTML = `<div class="battleFxCard"><div class="battleFxIcon">👑</div><div class="battleFxTitle">${player.name} Kazandı!</div><div class="battleFxSub">${reason}</div></div>`;
+      document.body.appendChild(fx);
+      setTimeout(() => fx.remove(), 4200);
+    }
+
+    function declareVictory(player, reason){
+      if(gameOver || !player) return true;
+      gameOver = true;
+      winnerPlayerId = player.id;
+      gameLog.unshift(`👑 ${player.name} kazandı! ${reason}`);
+      showGameVictoryEffect(player, reason);
+      return true;
+    }
+
+    function checkVictoryForPlayer(player){
+      if(!player) return false;
+      const score = civilizationPointsForPlayer(player.id);
+      const count = ownedCountForPlayer(player.id);
+      if(score >= civilizationPointTarget){
+        return declareVictory(player, `${score}/${civilizationPointTarget} Medeniyet Puanına ulaştı.`);
+      }
+      if(count >= dominationCivTarget){
+        return declareVictory(player, `${count} medeniyeti kontrol ederek hakimiyet zaferi aldı.`);
+      }
+      return false;
+    }
+
+    function checkAllVictoryConditions(){
+      return players.some(player => checkVictoryForPlayer(player));
+    }
+
+    function calculateBalancedStartingInventory(){
+      const combined = emptyInventory();
+      players.forEach(player => {
+        civs.filter(civ => ownership.get(civ.name) === player.id).forEach(civ => addToInventory(combined, baseIncomeForCiv(civ)));
+      });
+      const start = emptyInventory();
+      resourceKeys.forEach(key => {
+        const averagePerPlayer = combined[key] / players.length;
+        start[key] = Math.max(36, Math.ceil((averagePerPlayer * 1.5 + 16) / 5) * 5);
+      });
+      return start;
+    }
+
+    function resetInventories(){
+      const balancedStart = calculateBalancedStartingInventory();
+      players.forEach(player => inventories[player.id] = cloneInventory(balancedStart));
+      gameLog.unshift(`Yeni oyun başladı. İki oyuncuya eşit başlangıç envanteri verildi: ${formatResourceBundle(balancedStart)}.`);
+    }
+
+    function baseDefenseForCiv(civName){
+      const civ = civByName[civName];
+      if(!civ) return 0;
+      return Math.max(8, Math.round(7 + multiplierFor(civ) * 5));
+    }
+
+    function defensePowerForCiv(civName){
+      const up = ensureCivUpgrade(civName);
+      return baseDefenseForCiv(civName) + (defenseCivilBonus[up.civil] || 0);
+    }
+
+    function attackPowerForCiv(civName){
+      const civ = civByName[civName];
+      const up = ensureCivUpgrade(civName);
+      return Math.round(6 + (civ ? multiplierFor(civ) * 3 : 0) + (attackBonus[up.attack] || 0));
+    }
+
+    function clamp(value, min, max){
+      return Math.max(min, Math.min(max, value));
+    }
+
+    function attackSuccessChance(attackerName, targetName){
+      const attack = attackPowerForCiv(attackerName);
+      const defense = defensePowerForCiv(targetName);
+      const targetOwner = ownerOf(targetName);
+      const ownedDefenseBonus = targetOwner ? 0.07 : 0;
+      // Savaş daha riskli olsun diye temel şans ve üst sınır düşürüldü.
+      // Eşit güçte saldırı yaklaşık %34; gelişmiş ordu avantaj sağlar ama garanti zafer vermez.
+      return clamp(0.34 + (attack - defense) * 0.032 - ownedDefenseBonus, 0.08, 0.72);
+    }
+
+    function attackTargetsForCiv(civ){
+      const player = activePlayer();
+      if(!civ || ownership.get(civ.name) !== player.id || !neighborMap.has(civ.name)) return [];
+      return Array.from(neighborMap.get(civ.name))
+        .map(name => civByName[name])
+        .filter(target => target && ownership.get(target.name) !== player.id)
+        .sort((a,b) => a.name.localeCompare(b.name,'tr'));
+    }
+
+    function failurePenaltyFor(playerId){
+      const inv = inventories[playerId] || emptyInventory();
+      const penalty = emptyInventory();
+      resourceKeys.forEach(key => {
+        penalty[key] = Math.min(inv[key] || 0, Math.max(attackFailureFlatPenalty[key] || 0, Math.round((inv[key] || 0) * attackFailurePenaltyRate)));
+      });
+      return penalty;
+    }
+
+    function renderPlayerPanel(){
+      const title1 = document.getElementById('player1Title');
+      const title2 = document.getElementById('player2Title');
+      if(title1) title1.innerHTML = `<span class="ownerDot p1"></span> ${players[0].name} Medeniyetleri`;
+      if(title2) title2.innerHTML = `<span class="ownerDot p2"></span> ${players[1].name} Medeniyetleri`;
+      players.forEach(player => {
+        const list = document.getElementById(player.id === 'p1' ? 'player1GiftList' : 'player2GiftList');
+        if(!list) return;
+        const ownedCivs = civs.filter(civ => ownership.get(civ.name) === player.id);
+        list.innerHTML = ownedCivs.map(civ => {
+          const income = totalIncomeForCiv(civ);
+          const incomeTotal = Object.values(income).reduce((a,b) => a + b, 0);
+          const up = ensureCivUpgrade(civ.name);
+          const badge = (type, icon, label) => `<span class="upgradeMini ${type} ${up[type] ? 'active' : ''}" title="${label}: seviye ${up[type]}/3">${icon}${up[type]}</span>`;
+          const stat = (icon, value, title) => `<span class="miniStat" title="${title}"><b>${icon}</b><span>${value}</span></span>`;
+          return `<div class="giftCiv compact">
+            <div class="giftCivTop">
+              <span class="giftCivName">${civ.shortName || civ.name}</span>
+              <span class="civUpgradeBadges">
+                ${badge('attack','⚔️','Saldırı Geliştirmesi')}
+                ${badge('civil','🏛️','Medeniyet Geliştirmesi')}
+                ${badge('caravan','🐪','Kervansaray Geliştirmesi')}
+              </span>
+            </div>
+            <div class="giftCivStats">
+              ${stat('💰', incomeTotal, 'Toplam gelir')}
+              ${stat('⚔️', attackPowerForCiv(civ.name), 'Saldırı gücü')}
+              ${stat('🛡️', defensePowerForCiv(civ.name), 'Savunma gücü')}
+            </div>
+          </div>`;
+        }).join('');
+      });
+      const rule = document.getElementById('startRuleText');
+      if(rule){
+        rule.textContent = `Zafer: ${civilizationPointTarget} Medeniyet Puanı veya ${dominationCivTarget} medeniyet kontrolü. MP = medeniyet çekirdekleri + toplam gelir/4 + toplam saldırı-savunma/4 + fetih sonucu puanıdır.`;
+      }
+    }
+
+    function renderTurnBar(){
+      const el = document.getElementById('turnBar');
+      if(!el) return;
+      const current = activePlayer();
+      const incomeMini = players.map(player => {
+        const income = incomeForPlayer(player.id);
+        const total = Object.values(income).reduce((a,b) => a + b, 0);
+        const active = player.id === current.id;
+        const score = civilizationPointsForPlayer(player.id);
+        const ownedCount = ownedCountForPlayer(player.id);
+        const breakdown = civilizationPointsBreakdownForPlayer(player.id);
+        const battleText = breakdown.battle >= 0 ? `+${breakdown.battle}` : `${breakdown.battle}`;
+        return `<div class="turnIncomeCard ${active ? 'active' : ''}"><b>${player.name}: +${total} kaynak/tur</b><span>${formatResourceBundle(income)}</span><em>🏛️ MP ${score}/${civilizationPointTarget} · 🏰 ${ownedCount}/${dominationCivTarget}<br>Çekirdek ${breakdown.base} · Gelir ${breakdown.income} · Güç ${breakdown.combat} · Fetih ${battleText}</em></div>`;
+      }).join('');
+      const statusText = gameOver ? `Oyun bitti: ${players.find(p => p.id === winnerPlayerId)?.name || 'Kazanan'} kazandı.` : 'Geliştir, saldır veya turu bitir.';
+      el.innerHTML = `<div><strong>Tur ${turnNumber} · Sıra: ${current.name}</strong><span>${statusText}</span></div><div class="turnIncomeMini">${incomeMini}</div>`;
+    }
+
+    function renderInventories(){
+      const el = document.getElementById('inventoryGrid');
+      if(!el) return;
+      el.innerHTML = players.map(player => {
+        const inv = inventories[player.id] || emptyInventory();
+        const income = incomeForPlayer(player.id);
+        const active = player.id === activePlayer().id;
+        return `<div class="inventoryCard ${active ? 'active' : ''}">
+          <div class="inventoryTitle"><span><span class="ownerDot ${player.id}"></span> ${player.name}</span><span>${active ? 'Aktif' : 'Bekliyor'}</span></div>
+          <div class="invRows">${resourceKeys.map(key => `<div class="invItem">${resourceIcons[key]} ${resourceShortNames[key]}<strong>${inv[key] || 0}</strong></div>`).join('')}</div>
+          ${(() => { const b = civilizationPointsBreakdownForPlayer(player.id); const bt = b.battle >= 0 ? `+${b.battle}` : `${b.battle}`; return `<div class="incomePreview">Tur geliri: ${formatResourceBundle(income)} · MP: ${b.total}/${civilizationPointTarget}<br>MP: Çekirdek ${b.base} + Gelir ${b.income} + Güç ${b.combat} + Fetih ${bt}</div>`; })()}
+        </div>`;
+      }).join('');
+    }
+
+    function renderGameLog(){
+      const el = document.getElementById('gameLog');
+      if(!el) return;
+      el.innerHTML = gameLog.slice(0, 12).map(line => `<div class="logLine">${line}</div>`).join('');
+    }
+
+    function ownedCivsForPlayer(playerId){
+      return civs.filter(civ => ownership.get(civ.name) === playerId);
+    }
+
+    function weightedResourceValue(bundle){
+      const weights = {tarim:1.00, hammadde:1.22, zanaat:1.16, ticaret:1.24};
+      return resourceKeys.reduce((sum, key) => sum + Math.round((bundle[key] || 0) * (weights[key] || 1)), 0);
+    }
+
+    function napoleonScoreForPlayer(player){
+      const owned = ownedCivsForPlayer(player.id);
+      const incomeScore = weightedResourceValue(incomeForPlayer(player.id));
+      const inventoryScore = weightedResourceValue(inventories[player.id] || emptyInventory());
+      const civilizationScore = civilizationPointsForPlayer(player.id);
+      const civilizationTempo = civilizationScore;
+      const territoryScore = owned.reduce((sum, civ) => sum + 18 + multiplierFor(civ) * 8, 0);
+      const combatScore = owned.reduce((sum, civ) => sum + attackPowerForCiv(civ.name) * 0.95 + defensePowerForCiv(civ.name) * 0.78, 0);
+      const upgradeScore = owned.reduce((sum, civ) => {
+        const up = ensureCivUpgrade(civ.name);
+        return sum + (up.attack || 0) * 7 + (up.civil || 0) * 8 + (up.caravan || 0) * 6;
+      }, 0);
+      const expansionScore = owned.reduce((sum, civ) => {
+        const targets = (neighborMap.get(civ.name) ? Array.from(neighborMap.get(civ.name)) : [])
+          .filter(name => ownership.get(name) !== player.id);
+        return sum + targets.reduce((inner, targetName) => inner + attackSuccessChance(civ.name, targetName) * 7, 0);
+      }, 0);
+      const turnTempo = player.id === activePlayer().id ? 5 : 0;
+      return territoryScore * 1.22 + incomeScore * 1.18 + inventoryScore * 0.28 + combatScore + upgradeScore + expansionScore + turnTempo + civilizationScore * 5.4;
+    }
+
+    function calculateWinPercentages(){
+      if(gameOver && winnerPlayerId){
+        return {[players[0].id]: winnerPlayerId === players[0].id ? 100 : 0, [players[1].id]: winnerPlayerId === players[1].id ? 100 : 0};
+      }
+      const raw = players.map(player => Math.max(1, napoleonScoreForPlayer(player)));
+      const total = raw.reduce((a,b) => a + b, 0) || 1;
+      let p1 = Math.round((raw[0] / total) * 100);
+      p1 = clamp(p1, 5, 95);
+      return {[players[0].id]: p1, [players[1].id]: 100 - p1};
+    }
+
+    function renderNapoleonIdea(){
+      const grid = document.getElementById('napoleonPercentGrid');
+      if(!grid) return;
+      const chances = calculateWinPercentages();
+      const p1 = chances[players[0].id];
+      const p2 = chances[players[1].id];
+      const leaderId = p1 === p2 ? null : (p1 > p2 ? players[0].id : players[1].id);
+      grid.innerHTML = players.map(player => {
+        const pct = chances[player.id];
+        const css = `${player.id} ${leaderId === player.id ? 'leader' : ''}`.trim();
+        return `<div class="napoleonCard ${css}" style="--chance:${pct}%"><span>${player.name}</span><strong>%${pct}</strong><small>${leaderId === player.id ? 'Avantajlı' : leaderId ? 'Dezavantajlı' : 'Dengede'}</small></div>`;
+      }).join('');
+    }
+
+    function renderGameState(){
+      renderTurnBar();
+      renderInventories();
+      renderPlayerPanel();
+      renderActionPanel();
+      renderGameLog();
+      renderNapoleonIdea();
+    }
+
+    function updateOwnershipVisuals(){
+      markerEls.forEach((el, key) => {
+        el.classList.remove('owner-p1','owner-p2');
+        const badge = el.querySelector('text.ownerBadge');
+        const owner = ownerOf(key);
+        if(owner){
+          el.classList.add(owner.cssClass);
+          if(badge) badge.textContent = owner.label;
+        } else if(badge){
+          badge.textContent = '';
+        }
+      });
+      territoryEls.forEach((el, key) => {
+        el.classList.remove('owned','owner-p1','owner-p2');
+        const owner = ownerOf(key);
+        if(owner){
+          el.classList.add('owned', owner.cssClass);
+        }
+      });
+    }
+
+    function assignStartingCivilizations(){
+      const pool = shuffleArray(startingPool());
+      ownership = new Map();
+      resetCivUpgrades();
+      gameLog = [];
+      activePlayerIndex = 0;
+      turnNumber = 1;
+      selectedCivName = null;
+      attackUsedThisTurn = false;
+      resetCivilizationScores();
+      players.forEach((player, index) => {
+        pool.slice(index * 3, index * 3 + 3).forEach(civ => ownership.set(civ.name, player.id));
+      });
+      updateOwnershipVisuals();
+      resetInventories();
+      renderGameState();
+    }
+
+
+
+    function showTurnTransitionEffect(previousPlayer, nextPlayer){
+      if(!nextPlayer) return;
+      document.querySelectorAll('.turnShiftFx').forEach(el => el.remove());
+      const fx = document.createElement('div');
+      fx.className = 'turnShiftFx';
+      fx.innerHTML = `<div class="turnShiftRibbon"></div><div class="turnShiftCard"><div class="turnShiftIcon">⏳</div><div class="turnShiftTitle">Sıra Değişti</div><div class="turnShiftSub">${previousPlayer ? previousPlayer.name + ' → ' : ''}${nextPlayer.name}</div></div>`;
+      document.body.appendChild(fx);
+      setTimeout(() => fx.remove(), 1350);
+    }
+
+    function collectTurnIncome(){
+      if(gameOver){
+        gameLog.unshift('Oyun bitti; yeni oyun başlatabilirsin.');
+        renderGameState();
+        return;
+      }
+      const player = activePlayer();
+      const previousPlayer = player;
+      const gain = incomeForPlayer(player.id);
+      addToInventory(inventories[player.id], gain);
+      const currentMp = civilizationPointsForPlayer(player.id);
+      gameLog.unshift(`${player.name} tur gelirini topladı: ${formatResourceBundle(gain)} · Medeniyet Puanı: ${currentMp}/${civilizationPointTarget}.`);
+      if(checkVictoryForPlayer(player)){
+        renderGameState();
+        if(selectedCivName && civByName[selectedCivName]) updateInfo(civByName[selectedCivName]);
+        return;
+      }
+      activePlayerIndex = (activePlayerIndex + 1) % players.length;
+      if(activePlayerIndex === 0) turnNumber += 1;
+      attackUsedThisTurn = false;
+      const nextPlayer = activePlayer();
+      gameLog.unshift(`Sıra ${nextPlayer.name} tarafına geçti.`);
+      renderGameState();
+      showTurnTransitionEffect(previousPlayer, nextPlayer);
+      if(selectedCivName && civByName[selectedCivName]) updateInfo(civByName[selectedCivName]);
+    }
+
+    function upgradeEffectText(type, civName, next=false){
+      const up = ensureCivUpgrade(civName);
+      const level = Math.min(3, up[type] + (next ? 1 : 0));
+      if(type === 'attack') return `Komşu illere saldırı gücü: ${Math.round(6 + (civByName[civName] ? multiplierFor(civByName[civName]) * 3 : 0) + (attackBonus[level] || 0))}.`;
+      if(type === 'civil') return `Bu medeniyetin kendi kaynak geliri: +%${Math.round((civilIncomeBonus[level] || 0) * 100)}.`;
+      if(type === 'caravan') return `Komşu medeniyetlerin temel gelirinden +%${Math.round((caravanRates[level] || 0) * 100)} bonus kaynak.`;
+      return '';
+    }
+
+    function upgradePanelHTML(civ){
+      const owner = ownerOf(civ.name);
+      const current = activePlayer();
+      const activeOwner = owner && owner.id === current.id;
+      const inv = inventories[current.id] || emptyInventory();
+      const up = ensureCivUpgrade(civ.name);
+      const neighborCount = neighborMap.has(civ.name) ? neighborMap.get(civ.name).size : 0;
+      const ownerText = owner ? `${owner.name} sahip` : 'Sahipsiz medeniyet';
+      const cards = Object.entries(upgradeDefinitions).map(([type, def]) => {
+        const level = up[type] || 0;
+        const maxed = level >= 3;
+        const cost = maxed ? null : def.costs[level];
+        const affordable = cost ? hasEnough(inv, cost) : false;
+        const disabled = !activeOwner || maxed || !affordable;
+        const buttonText = maxed ? 'Maksimum seviye' : !activeOwner ? 'Aktif sahibi gerekli' : !affordable ? 'Kaynak yetersiz' : `Seviye ${level + 1} satın al`;
+        return `<div class="devCard">
+          <div class="devTop"><strong>${def.icon} ${def.name}</strong><span class="levelBadge">Seviye ${level}/3</span></div>
+          <div class="devEffect">${def.short}<br>Şu an: ${upgradeEffectText(type, civ.name, false)}${type === 'caravan' ? `<br>Komşu sayısı: ${neighborCount}` : ''}</div>
+          ${cost ? `<div class="devEffect">Sonraki: ${upgradeEffectText(type, civ.name, true)}</div>${costTagsHTML(cost)}` : '<div class="devEffect">Bu geliştirme en yüksek seviyede.</div>'}
+          <button class="upgradeBtn" data-civ="${civ.name}" data-upgrade="${type}" ${disabled ? 'disabled' : ''}>${buttonText}</button>
+        </div>`;
+      }).join('');
+      return `<div class="devPanel"><h4>Geliştirmeler</h4><div class="upgradeHint">${ownerText}. Geliştirme satın alma sırası şu an <strong>${current.name}</strong> oyuncusunda.</div><div class="devGrid">${cards}</div></div>`;
+    }
+
+    function battlePanelHTML(civ){
+      const player = activePlayer();
+      const owner = ownerOf(civ.name);
+      if(!owner || owner.id !== player.id){
+        return `<div class="battlePanel"><h4>⚔️ Saldırı</h4><div class="battleHint">Saldırı başlatmak için aktif oyuncunun sahip olduğu bir medeniyeti seçmelisin.</div></div>`;
+      }
+      const targets = attackTargetsForCiv(civ);
+      const loss = failurePenaltyFor(player.id);
+      if(!targets.length){
+        return `<div class="battlePanel"><h4>⚔️ Saldırı</h4><div class="battleHint">Bu medeniyetin şu anda saldırabileceği sahip olunmayan komşu yok.</div></div>`;
+      }
+      return `<div class="battlePanel"><h4>⚔️ Saldırı Hakkı</h4>
+        <div class="battleHint">${attackUsedThisTurn ? 'Bu tur saldırı hakkı kullanıldı.' : 'Bir komşu hedef seç. Başarılı olursa şehir ele geçirilir; başarısız olursa envanter azalır.'}</div>
+        <div class="battleGrid">${targets.map(target => {
+          const chance = attackSuccessChance(civ.name, target.name);
+          const targetOwner = ownerOf(target.name);
+          const chancePct = Math.round(chance * 100);
+          return `<div class="targetCard">
+            <div class="targetTop"><span>${target.shortName || target.name}</span><span>%${chancePct}</span></div>
+            <div class="chanceWrap"><div class="chanceFill" style="width:${chancePct}%"></div></div>
+            <div class="targetMeta">Hedef: ${targetOwner ? targetOwner.name : 'Sahipsiz'} · 🛡️ Savunma ${defensePowerForCiv(target.name)}<br>Saldıran güç: ⚔️ ${attackPowerForCiv(civ.name)}</div>
+            <button class="attackBtn" data-attacker="${civ.name}" data-target="${target.name}" ${attackUsedThisTurn ? 'disabled' : ''}>${attackUsedThisTurn ? 'Bu tur kullanıldı' : 'Saldır'}</button>
+          </div>`;
+        }).join('')}</div>
+        <div class="lossText">Başarısızlık cezası: ${formatResourceBundle(loss)}.</div>
+      </div>`;
+    }
+
+    function renderActionPanel(){
+      const el = document.getElementById('actionPanel');
+      if(!el) return;
+      const civ = selectedCivName ? civByName[selectedCivName] : null;
+      const current = activePlayer();
+      if(gameOver){
+        const winner = players.find(p => p.id === winnerPlayerId);
+        el.innerHTML = `<div class="emptyAction">👑 Oyun bitti. Kazanan: <strong>${winner ? winner.name : 'Kazanan'}</strong>. Yeni oyun başlatabilirsin.</div>`;
+        return;
+      }
+      if(!civ){
+        el.innerHTML = `<div class="emptyAction">Haritadan bir medeniyet seç. Aktif oyuncuya ait medeniyetlerde geliştirme ve komşu saldırıları burada büyük panel olarak görünecek.</div>`;
+        return;
+      }
+      const owner = ownerOf(civ.name);
+      const up = ensureCivUpgrade(civ.name);
+      const ownerText = owner ? owner.name : 'Sahipsiz';
+      const activeOwned = owner && owner.id === current.id;
+      el.innerHTML = `<div class="actionHeader">
+        <div><h3>${civ.name}</h3><p>${activeOwned ? 'Bu medeniyet aktif oyuncuya ait; geliştirme ve saldırı yapabilirsin.' : `${ownerText}. İşlem yapmak için aktif oyuncunun kendi medeniyetini seç.`}</p></div>
+        <span class="levelBadge">Sıra: ${current.name}</span>
+      </div>
+      <div class="statRow">
+        <span class="statPill">Sahip: ${ownerText}</span>
+        <span class="statPill">⚔️ Saldırı ${attackPowerForCiv(civ.name)}</span>
+        <span class="statPill">🛡️ Savunma ${defensePowerForCiv(civ.name)}</span>
+        <span class="statPill">🏛️ Medeniyet ${up.civil}/3</span>
+        <span class="statPill">🐪 Kervansaray ${up.caravan}/3</span>
+        <span class="statPill">Saldırı hakkı: ${attackUsedThisTurn ? 'Kullanıldı' : 'Hazır'}</span>
+      </div>
+      ${upgradePanelHTML(civ)}
+      ${battlePanelHTML(civ)}`;
+    }
+
+    function resolveAttack(attackerName, targetName){
+      if(gameOver){ gameLog.unshift('Oyun bitti; saldırı yapılamaz.'); renderGameState(); return; }
+      const attacker = civByName[attackerName];
+      const target = civByName[targetName];
+      const player = activePlayer();
+      if(!attacker || !target) return;
+      if(attackUsedThisTurn){
+        gameLog.unshift(`${player.name} bu tur saldırı hakkını zaten kullandı.`);
+        renderGameState();
+        return;
+      }
+      if(ownership.get(attackerName) !== player.id){
+        gameLog.unshift(`${player.name}, ${attacker.name} üzerinden saldıramaz; medeniyet aktif oyuncuya ait değil.`);
+        renderGameState();
+        return;
+      }
+      if(ownership.get(targetName) === player.id){
+        gameLog.unshift(`${target.name} zaten ${player.name} kontrolünde.`);
+        renderGameState();
+        return;
+      }
+      if(!neighborMap.has(attackerName) || !neighborMap.get(attackerName).has(targetName)){
+        gameLog.unshift(`${attacker.name}, ${target.name} komşusu olmadığı için saldırı yapılamaz.`);
+        renderGameState();
+        return;
+      }
+      const chance = attackSuccessChance(attackerName, targetName);
+      const roll = Math.random();
+      attackUsedThisTurn = true;
+      if(roll <= chance){
+        playAttackSfx(true);
+        showBattleVisualEffect(true, attackerName, targetName, chance);
+        const oldOwner = ownerOf(targetName);
+        ownership.set(targetName, player.id);
+        civilizationScores[player.id] = Math.round((civilizationScores[player.id] || 0) + 8);
+        gameLog.unshift(`✅ ${player.name}, ${attacker.name} üzerinden ${target.name} şehrini ele geçirdi. MP +8. Başarı şansı: %${Math.round(chance * 100)}.${oldOwner ? ` Önceki sahip: ${oldOwner.name}.` : ''}`);
+        updateOwnershipVisuals();
+        checkVictoryForPlayer(player);
+      } else {
+        playAttackSfx(false);
+        showBattleVisualEffect(false, attackerName, targetName, chance);
+        const penalty = failurePenaltyFor(player.id);
+        subtractFromInventory(inventories[player.id], penalty);
+        civilizationScores[player.id] = Math.round((civilizationScores[player.id] || 0) - 4);
+        gameLog.unshift(`❌ ${player.name}, ${attacker.name} üzerinden ${target.name} saldırısında başarısız oldu. MP -4. Kaynak kaybı: ${formatResourceBundle(penalty)}. Başarı şansı: %${Math.round(chance * 100)}.`);
+      }
+      renderGameState();
+      updateInfo(attacker);
+      setActiveCiv(attacker.name);
+    }
+
+    function buyUpgrade(civName, type){
+      if(gameOver){ gameLog.unshift('Oyun bitti; geliştirme yapılamaz.'); renderGameState(); return; }
+      const civ = civByName[civName];
+      const def = upgradeDefinitions[type];
+      if(!civ || !def) return;
+      const player = activePlayer();
+      const owner = ownerOf(civName);
+      if(!owner || owner.id !== player.id){
+        gameLog.unshift(`${player.name}, ${civ.name} geliştirmesi alamaz; medeniyet aktif oyuncuya ait değil.`);
+        renderGameState();
+        return;
+      }
+      const up = ensureCivUpgrade(civName);
+      const level = up[type] || 0;
+      if(level >= 3){
+        gameLog.unshift(`${civ.name} için ${def.name} zaten maksimum seviyede.`);
+        renderGameState();
+        return;
+      }
+      const cost = def.costs[level];
+      const inv = inventories[player.id];
+      if(!hasEnough(inv, cost)){
+        gameLog.unshift(`${player.name} için kaynak yetersiz: ${def.name} maliyeti ${formatResourceBundle(cost)}.`);
+        renderGameState();
+        return;
+      }
+      subtractFromInventory(inv, cost);
+      playUpgradeSfx();
+      up[type] = level + 1;
+      gameLog.unshift(`${player.name}, ${civ.name} için ${def.name} seviye ${up[type]} aldı. Harcanan: ${formatResourceBundle(cost)}.`);
+      checkVictoryForPlayer(player);
+      renderGameState();
+      updateInfo(civ);
+    }
+
+    function setMarkerLabel(civ, active=false, neighbor=false){
+      const marker = markerEls.get(civ.name);
+      if(!marker) return;
+      const text = marker.querySelector('text.civLabel');
+      if(!text) return;
+      const [x,y] = displayXY(civ);
+      const badge = marker.querySelector('text.ownerBadge');
+      const halo = marker.querySelector('circle.ownerHalo');
+      if(badge){ badge.setAttribute('x', x); badge.setAttribute('y', y - 16.5); }
+      if(halo){ halo.setAttribute('cx', x); halo.setAttribute('cy', y); }
+      text.setAttribute('x', x);
+      text.setAttribute('y', y + (active ? -0.5 : neighbor ? -0.25 : 0));
+      text.setAttribute('text-anchor', 'middle');
+      text.textContent = active ? civ.name : (civ.shortName || civ.name);
+    }
+
+    function setActiveCiv(name=null){
+      const neighbors = name && neighborMap.has(name) ? neighborMap.get(name) : new Set();
+      const selected = name ? civByName[name] : null;
+      const attackableTargets = selected ? new Set(attackTargetsForCiv(selected).map(c => c.name)) : new Set();
+      territoryEls.forEach((el, key) => {
+        el.classList.toggle('active', key === name);
+        el.classList.toggle('attackable', attackableTargets.has(key));
+      });
+      markerEls.forEach((el, key) => {
+        const active = key === name;
+        const neighbor = !!name && !active && neighbors.has(key);
+        const attackable = attackableTargets.has(key);
+        el.classList.toggle('active', active);
+        el.classList.toggle('neighbor', neighbor);
+        el.classList.toggle('attack-target', attackable);
+        const civ = civByName[key];
+        if(civ) setMarkerLabel(civ, active, neighbor);
+      });
+      routeEls.forEach(route => {
+        const active = name && (route.a === name || route.b === name);
+        route.el.classList.toggle('active', !!active);
+      });
+      if(name){
+        neighbors.forEach(neighborName => {
+          if(markerEls.has(neighborName)) markersGroup.appendChild(markerEls.get(neighborName));
+        });
+        if(markerEls.has(name)) markersGroup.appendChild(markerEls.get(name));
+      }
+    }
+
+    function activateCiv(civ, evt, pin=false){
+      selectedCivName = civ.name;
+      if(pin) pinnedCivName = civ.name;
+      if(!pin && pinnedCivName) return;
+      setActiveCiv(civ.name);
+      showTooltip(civ, evt);
+    }
+
+    function clearActiveCiv(force=false){
+      if(pinnedCivName && !force){
+        setActiveCiv(pinnedCivName);
+        return;
+      }
+      setActiveCiv(null);
+      tooltip.classList.remove('visible');
+    }
+
+    let mapScale = 1;
+    let mapTranslateX = 0;
+    let mapTranslateY = 0;
+    let isDraggingMap = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let dragOriginX = 0;
+    let dragOriginY = 0;
+
+    function applyMapTransform(){
+      if(!atlasSvg || !mapViewport) return;
+      const rect = mapViewport.getBoundingClientRect();
+      const svgW = rect.width;
+      const svgH = svgW * (760 / 1400);
+      const minX = Math.min(0, rect.width - svgW * mapScale);
+      const minY = Math.min(0, rect.height - svgH * mapScale);
+      mapTranslateX = Math.max(minX, Math.min(0, mapTranslateX));
+      mapTranslateY = Math.max(minY, Math.min(0, mapTranslateY));
+      atlasSvg.style.transform = `translate(${mapTranslateX}px, ${mapTranslateY}px) scale(${mapScale})`;
+    }
+
+    function zoomAt(factor, clientX=null, clientY=null){
+      if(!mapViewport || !atlasSvg) return;
+      const oldScale = mapScale;
+      const newScale = Math.max(1, Math.min(4, mapScale * factor));
+      if(newScale === oldScale) return;
+      const rect = mapViewport.getBoundingClientRect();
+      const px = clientX === null ? rect.left + rect.width/2 : clientX;
+      const py = clientY === null ? rect.top + rect.height/2 : clientY;
+      const localX = px - rect.left;
+      const localY = py - rect.top;
+      const contentX = (localX - mapTranslateX) / oldScale;
+      const contentY = (localY - mapTranslateY) / oldScale;
+      mapScale = newScale;
+      mapTranslateX = localX - contentX * newScale;
+      mapTranslateY = localY - contentY * newScale;
+      applyMapTransform();
+    }
+
+    function resetZoom(){
+      mapScale = 1;
+      mapTranslateX = 0;
+      mapTranslateY = 0;
+      applyMapTransform();
+    }
+
+    function setupMapZoom(){
+      if(!mapViewport || !atlasSvg) return;
+      applyMapTransform();
+      mapViewport.addEventListener('wheel', evt => {
+        evt.preventDefault();
+        const factor = evt.deltaY < 0 ? 1.16 : 1/1.16;
+        zoomAt(factor, evt.clientX, evt.clientY);
+      }, {passive:false});
+      mapViewport.addEventListener('pointerdown', evt => {
+        if(mapScale <= 1) return;
+        if(evt.target.closest && evt.target.closest('.marker')) return;
+        isDraggingMap = true;
+        dragStartX = evt.clientX;
+        dragStartY = evt.clientY;
+        dragOriginX = mapTranslateX;
+        dragOriginY = mapTranslateY;
+        mapViewport.classList.add('dragging');
+        mapViewport.setPointerCapture(evt.pointerId);
+      });
+      mapViewport.addEventListener('pointermove', evt => {
+        if(!isDraggingMap) return;
+        mapTranslateX = dragOriginX + (evt.clientX - dragStartX);
+        mapTranslateY = dragOriginY + (evt.clientY - dragStartY);
+        applyMapTransform();
+      });
+      const stopDrag = evt => {
+        if(!isDraggingMap) return;
+        isDraggingMap = false;
+        mapViewport.classList.remove('dragging');
+        try { mapViewport.releasePointerCapture(evt.pointerId); } catch(e) {}
+      };
+      mapViewport.addEventListener('pointerup', stopDrag);
+      mapViewport.addEventListener('pointercancel', stopDrag);
+      mapViewport.addEventListener('pointerleave', evt => { if(isDraggingMap) stopDrag(evt); });
+      zoomInBtn?.addEventListener('click', () => zoomAt(1.2));
+      zoomOutBtn?.addEventListener('click', () => zoomAt(1/1.2));
+      zoomResetBtn?.addEventListener('click', resetZoom);
+      window.addEventListener('resize', applyMapTransform);
+    }
+
+    function updateInfo(civ){
+      selectedCivName = civ.name;
+      const owner = ownerOf(civ.name);
+      const ownerMeta = owner ? `<span class="ownerTag ${owner.id}">${owner.name} mülkü</span>` : '<span>Sahipsiz</span>';
+      const up = ensureCivUpgrade(civ.name);
+      const ownIncome = ownIncomeForCiv(civ);
+      const caravanIncome = caravanIncomeForCiv(civ);
+      const totalIncome = totalIncomeForCiv(civ);
+      const historyNote = civHistoryNotes[civ.name] || civ.blurb;
+      infoCard.innerHTML = `
+        <h3 class="infoTitle">${civ.name}</h3>
+        <div class="meta">
+          ${ownerMeta}
+          <span>${civ.region}</span>
+          <span>${civ.era}</span>
+          <span>${civ.dominantLabel || 'Ekonomik odak'}</span>
+          <span>⚔️ Saldırı ${attackPowerForCiv(civ.name)}</span>
+          <span>🛡️ Savunma ${defensePowerForCiv(civ.name)}</span>
+          <span>🏛️ ${up.civil}/3 · 🐪 ${up.caravan}/3</span>
+        </div>
+        <p>${civ.blurb}</p>
+        <div class="historyBox">
+          <strong>📜 Tarihsel Arka Plan</strong>
+          <p>${historyNote}</p>
+          <span class="historyHint">Bu bölüm oyunun mekanik değerlerinden bağımsız, medeniyetin tarihsel kimliğini anlatır.</span>
+        </div>
+        ${scoreSummaryHTML(civ)}
+        <div class="scoreGrid">
+          <div class="scoreBox"><strong>Kendi Tur Geliri</strong><span>${Object.values(ownIncome).reduce((a,b)=>a+b,0)}</span></div>
+          <div class="scoreBox"><strong>Kervansaray Bonusu</strong><span>${Object.values(caravanIncome).reduce((a,b)=>a+b,0)}</span></div>
+        </div>
+        <p class="resourceNote">Bu medeniyetin toplam tur getirisi: <strong>${formatResourceBundle(totalIncome)}</strong></p>
+        <div class="resources">
+          ${resourceHTML(civ.resources[0], civ)}
+          ${resourceHTML(civ.resources[1], civ)}
+          ${resourceHTML(civ.resources[2], civ)}
+        </div>
+        <p class="resourceNote">Geliştirme ve saldırı işlemleri üstteki büyük oyun panelinde yapılır.</p>
+      `;
+      renderActionPanel();
+    }
+
+    function hoverTooltipHTML(civ){
+      const owner = ownerOf(civ.name);
+      const up = ensureCivUpgrade(civ.name);
+      const totalIncome = totalIncomeForCiv(civ);
+      const incomeTotal = Object.values(totalIncome).reduce((a,b)=>a+b,0);
+      const ownerText = owner ? owner.name : 'Sahipsiz';
+      return `<div class="hoverTipTitle"><span>${civ.name}</span><span class="hoverTipOwner">${ownerText}</span></div>
+        <div class="hoverTipRow">
+          <div class="hoverTipStat"><strong>⚔️ Saldırı</strong>${attackPowerForCiv(civ.name)}</div>
+          <div class="hoverTipStat"><strong>🛡️ Savunma</strong>${defensePowerForCiv(civ.name)}</div>
+        </div>
+        <div class="hoverTipRow">
+          <div class="hoverTipStat"><strong>🏛️ Medeniyet</strong>Seviye ${up.civil}/3</div>
+          <div class="hoverTipStat"><strong>🐪 Kervansaray</strong>Seviye ${up.caravan}/3</div>
+        </div>
+        <div class="hoverTipIncome"><strong>Gelir / tur: +${incomeTotal}</strong><br>${formatResourceBundle(totalIncome)}</div>
+        <div class="hoverTipResources">Kaynaklar: ${civ.resources.map(r => `${iconFor(r)} ${r}`).join(' · ')}</div>`;
+    }
+
+    function placeHoverTooltip(civ, evt){
+      if(!tooltip || !mapWrap) return;
+      const mapRect = mapWrap.getBoundingClientRect();
+      tooltip.innerHTML = hoverTooltipHTML(civ);
+      tooltip.classList.add('visible');
+      const tipRect = tooltip.getBoundingClientRect();
+      const [svgX, svgY] = displayXY(civ);
+      const relX = (svgX / W) * mapRect.width;
+      const relY = (svgY / H) * mapRect.height;
+      const margin = 14;
+      let left;
+      let top;
+      // Kutuyu medeniyetin karşı tarafındaki köşeye yaklaştırıyoruz; böylece marker ve komşu yazıların üstünü kapatma ihtimali azalır.
+      if(relX < mapRect.width * 0.5){
+        left = mapRect.width - tipRect.width - margin;
+      } else {
+        left = margin;
+      }
+      if(relY < mapRect.height * 0.52){
+        top = mapRect.height - tipRect.height - margin;
+      } else {
+        top = margin;
+      }
+      left = Math.max(margin, Math.min(mapRect.width - tipRect.width - margin, left));
+      top = Math.max(margin, Math.min(mapRect.height - tipRect.height - margin, top));
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${top}px`;
+    }
+
+    function showTooltip(civ, evt){
+      updateInfo(civ);
+      placeHoverTooltip(civ, evt);
+    }
+
+    function bindInteractive(el, civ){
+      el.addEventListener('mouseenter', evt => activateCiv(civ, evt));
+      el.addEventListener('mousemove', evt => activateCiv(civ, evt));
+      el.addEventListener('mouseleave', () => clearActiveCiv(false));
+      el.addEventListener('click', evt => {
+        evt.stopPropagation();
+        if(pinnedCivName === civ.name){
+          pinnedCivName = null;
+          setActiveCiv(civ.name);
+          showTooltip(civ, evt);
+        } else {
+          activateCiv(civ, evt, true);
+        }
+      });
+      el.addEventListener('touchstart', evt => {
+        evt.preventDefault();
+        if(pinnedCivName === civ.name){
+          pinnedCivName = null;
+          setActiveCiv(civ.name);
+          showTooltip(civ, evt);
+        } else {
+          activateCiv(civ, evt, true);
+        }
+      }, {passive:false});
+    }
+
+    applyEconomyColors();
+    renderEconomyReference();
+    setupMapZoom();
+
+    const civByName = Object.fromEntries(civs.map(c => [c.name, c]));
+
+    const neighborMap = new Map(civs.map(c => [c.name, new Set()]));
+    movementRoutes.forEach(route => {
+      if(neighborMap.has(route.a) && neighborMap.has(route.b)){
+        neighborMap.get(route.a).add(route.b);
+        neighborMap.get(route.b).add(route.a);
+      }
+    });
+
+    movementRoutes.forEach(route => {
+      const civA = civByName[route.a];
+      const civB = civByName[route.b];
+      if(!civA || !civB) return;
+      const pathEl = document.createElementNS('http://www.w3.org/2000/svg','path');
+      pathEl.setAttribute('class', `routeLine ${route.type === 'ocean' ? 'ocean' : ''}`.trim());
+      pathEl.setAttribute('d', routePath(civA, civB, route.type));
+      routesGroup.appendChild(pathEl);
+      routeEls.push({a:route.a, b:route.b, el:pathEl});
+    });
+
+    civs.forEach(civ => {
+      const terr = document.createElementNS('http://www.w3.org/2000/svg','polygon');
+      terr.setAttribute('class','territoryArea');
+      terr.setAttribute('fill', civ.color);
+      terr.setAttribute('fill-opacity','0.88');
+      terr.setAttribute('stroke', civ.stroke);
+      terr.setAttribute('points', areaPolygon(civ));
+      territoriesGroup.appendChild(terr);
+      territoryEls.set(civ.name, terr);
+
+      const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+      g.setAttribute('class','marker');
+      const [x,y] = displayXY(civ);
+      const ownerHalo = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      ownerHalo.setAttribute('class','ownerHalo'); ownerHalo.setAttribute('cx',x); ownerHalo.setAttribute('cy',y); ownerHalo.setAttribute('r',15.5);
+      const glow = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      glow.setAttribute('cx',x); glow.setAttribute('cy',y); glow.setAttribute('r',14); glow.setAttribute('fill',civ.color); glow.setAttribute('opacity','.22');
+      const ring = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      ring.setAttribute('cx',x); ring.setAttribute('cy',y); ring.setAttribute('r',10); ring.setAttribute('fill','none'); ring.setAttribute('stroke',civ.stroke); ring.setAttribute('stroke-width','1.3');
+      const core = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      core.setAttribute('class','core'); core.setAttribute('cx',x); core.setAttribute('cy',y); core.setAttribute('r',6.8); core.setAttribute('fill',civ.color); core.setAttribute('stroke','#fff4e7'); core.setAttribute('stroke-width','1.8');
+      const text = document.createElementNS('http://www.w3.org/2000/svg','text');
+      text.setAttribute('class','civLabel');
+      const ownerBadge = document.createElementNS('http://www.w3.org/2000/svg','text');
+      ownerBadge.setAttribute('class','ownerBadge'); ownerBadge.setAttribute('x',x); ownerBadge.setAttribute('y',y-16.5);
+      g.append(ownerHalo, glow, ring, core, ownerBadge, text);
+      markersGroup.appendChild(g);
+      markerEls.set(civ.name, g);
+      setMarkerLabel(civ, false);
+      bindInteractive(g, civ);
+    });
+
+    // Oyun başlangıcı isim ekranından başlatılır.
+
+    function closeDrawers(){
+      document.querySelectorAll('.infoDrawer.open').forEach(drawer => {
+        drawer.classList.remove('open');
+        drawer.setAttribute('aria-hidden','true');
+      });
+      const backdrop = document.getElementById('drawerBackdrop');
+      if(backdrop) backdrop.hidden = true;
+    }
+
+    function openDrawer(id){
+      const drawer = document.getElementById(id);
+      if(!drawer) return;
+      closeDrawers();
+      const backdrop = document.getElementById('drawerBackdrop');
+      if(backdrop) backdrop.hidden = false;
+      drawer.classList.add('open');
+      drawer.setAttribute('aria-hidden','false');
+      if(id === 'logDrawer') renderGameLog();
+      if(id === 'napoleonDrawer') renderNapoleonIdea();
+    }
+
+    document.querySelectorAll('[data-drawer]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        openDrawer(btn.dataset.drawer);
+      });
+    });
+    document.querySelectorAll('.drawerClose').forEach(btn => btn.addEventListener('click', e => { e.stopPropagation(); closeDrawers(); }));
+    document.getElementById('drawerBackdrop')?.addEventListener('click', closeDrawers);
+    document.querySelectorAll('.infoDrawer').forEach(drawer => drawer.addEventListener('click', e => e.stopPropagation()));
+    document.addEventListener('keydown', e => { if(e.key === 'Escape') closeDrawers(); });
+
+    // gameBox click propagation is intentionally left open so delegated gameplay buttons work.
+
+    document.getElementById('startGameBtn')?.addEventListener('click', () => {
+      openPlayerSetup();
+    });
+
+
+    document.getElementById('beginGameBtn')?.addEventListener('click', () => {
+      startNamedGame();
+    });
+    document.querySelectorAll('#playerSetupOverlay input').forEach(input => {
+      input.addEventListener('keydown', e => {
+        if(e.key === 'Enter') startNamedGame();
+      });
+    });
+    openPlayerSetup();
+
+    document.getElementById('endTurnBtn')?.addEventListener('click', () => {
+      collectTurnIncome();
+    });
+
+    document.getElementById('actionPanel')?.addEventListener('click', e => {
+      const upgradeBtn = e.target.closest('.upgradeBtn');
+      if(upgradeBtn){
+        e.preventDefault();
+        e.stopPropagation();
+        buyUpgrade(upgradeBtn.dataset.civ, upgradeBtn.dataset.upgrade);
+        return;
+      }
+      const attackBtn = e.target.closest('.attackBtn');
+      if(attackBtn){
+        e.preventDefault();
+        e.stopPropagation();
+        resolveAttack(attackBtn.dataset.attacker, attackBtn.dataset.target);
+      }
+    });
+
+    // Yedek dinleyiciler: butonlar ileride panel dışına taşınırsa da çalışsın.
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('.upgradeBtn');
+      if(!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      buyUpgrade(btn.dataset.civ, btn.dataset.upgrade);
+    });
+
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('.attackBtn');
+      if(!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      resolveAttack(btn.dataset.attacker, btn.dataset.target);
+    });
+
+    document.body.addEventListener('click', e => {
+      if(!e.target.closest('.marker') && !e.target.closest('#startGameBtn') && !e.target.closest('#gameBox') && !e.target.closest('#utilityDock') && !e.target.closest('.infoDrawer') && !e.target.closest('#playerSetupOverlay')){
+        pinnedCivName = null;
+        clearActiveCiv(true);
+      }
+    });
+  </script>
+</body>
+</html>
